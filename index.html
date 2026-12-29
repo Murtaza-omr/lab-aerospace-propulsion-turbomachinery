@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="turbine">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LAB 52 — مختبر هندسة الدفع الجوي والآلات التوربينية | المطور مرتضى</title>
+<meta name="description" content="Aerospace Propulsion and Turbomachinery Engineering Lab LAB 52 by Developer Mortada: turbojet/turbofan cycle, axial stage velocity triangles, centrifugal compressor, actuator-disk propeller, combustion stoichiometry, isentropic nozzle, steam Rankine from user steam-table values, strict compressor-map CSV. Bilingual Arabic/English, labelled educational models.">
+<style>/* LAB 52 styles + MORTADA ANIMATION SYSTEM v2 */
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#050a18;color:#eaf6ff;line-height:1.65;overflow-x:hidden}
+a{color:#7dd3fc}:focus-visible{outline:3px solid #34d399;outline-offset:2px}
+#mzScroll{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;background:linear-gradient(90deg,#10b981,#38bdf8,#a78bfa);z-index:99}
+#mzGlow{position:fixed;left:0;top:0;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(56,189,248,.22),transparent 65%);transform:translate(-50%,-50%);z-index:0}
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.55;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:auto;padding:14px}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:#064e3b;color:#fff;padding:8px 14px;border-radius:8px;z-index:100}.skip:focus{top:8px}
+nav{position:sticky;top:8px;z-index:50;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(8,20,42,.82);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(125,211,252,.35);border-radius:16px;padding:10px 12px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+nav a{text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 10px;border-radius:8px}section.card{scroll-margin-top:132px}nav a:hover{background:rgba(56,189,248,.16)}
+#langBtn{margin-inline-start:auto}
+.btn{position:relative;overflow:hidden;border:0;cursor:pointer;color:#04121f;font-weight:800;padding:10px 18px;border-radius:12px;background:linear-gradient(120deg,#34d399,#38bdf8,#a78bfa,#34d399);background-size:220% 100%;animation:flow 5s linear infinite}
+.btn.ghost{background:rgba(56,189,248,.14);color:#bae6fd;border:1px solid rgba(125,211,252,.5)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.4s ease-in-out infinite}
+@keyframes flow{to{background-position:220% 0}}@keyframes shine{0%,55%{left:-50%}90%,100%{left:120%}}
+@property --mz-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+.hero{margin-top:16px;border-radius:24px;padding:22px;position:relative;background:linear-gradient(160deg,rgba(10,25,55,.92),rgba(17,12,45,.92));border:1px solid rgba(167,139,250,.45);box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.hero::before{content:"";position:absolute;inset:-2px;border-radius:26px;padding:2px;background:conic-gradient(from var(--mz-ang),#10b981,#38bdf8,#a78bfa,#f59e0b,#10b981);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinAng 7s linear infinite;pointer-events:none}
+@keyframes spinAng{to{--mz-ang:360deg}}
+.mz-scene{height:300px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 65%,#3b1d5e,#07122b 70%);border:1px solid rgba(125,211,252,.35)}
+.mz-scene canvas{width:100%;height:100%;display:block}
+.eyebrow{color:#6ee7b7;font-weight:800;letter-spacing:.06em;margin:16px 0 2px}
+h1{font-size:clamp(1.9rem,6vw,3.4rem);line-height:1.2;margin:.1em 0;background:linear-gradient(100deg,#a7f3d0,#7dd3fc,#c4b5fd,#fcd34d,#a7f3d0);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite;filter:drop-shadow(0 0 18px rgba(56,189,248,.35))}
+.lead{color:#c7dcf5}.dev{font-weight:800;color:#fde68a}
+.heroLinks{display:flex;gap:10px;flex-wrap:wrap}.heroLinks a{font-weight:800}
+.card{margin-top:18px;border-radius:20px;padding:20px;background:linear-gradient(165deg,rgba(10,24,52,.88),rgba(13,17,40,.88));backdrop-filter:blur(14px);border:1px solid rgba(125,211,252,.28);box-shadow:0 16px 50px rgba(0,0,0,.45);position:relative}
+.card h2{margin-top:0;font-size:1.45rem}.card h2::after{content:"";display:block;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,#10b981,#38bdf8,#a78bfa,#10b981);background-size:220% 100%;animation:flow 6s linear infinite}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{border-radius:16px;padding:14px;background:rgba(14,32,66,.85);border:1px solid rgba(110,231,183,.35);position:relative;overflow:hidden;animation:pulseGlow 3.6s ease-in-out infinite}
+.kpi:nth-child(3n){animation-delay:1.2s}.kpi:nth-child(3n+1){animation-delay:.6s}
+.kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#10b981,#38bdf8,#a78bfa,#10b981);background-size:220% 100%;animation:flow 5s linear infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(52,211,153,0)}50%{box-shadow:0 0 22px rgba(52,211,153,.35)}}
+.kpi span{display:block;color:#a5c8ea;font-size:.86rem}.kpi strong{font-size:1.35rem;background:linear-gradient(100deg,#d1fae5,#bae6fd,#ddd6fe);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.fld{display:flex;flex-direction:column;gap:5px;color:#c7dcf5;font-weight:600;font-size:.93rem}.fld.wide{margin-bottom:12px}
+input,textarea,select{background:#071633;color:#eaf6ff;border:1px solid rgba(125,211,252,.45);border-radius:10px;padding:10px;font:inherit;width:100%}
+input:focus,textarea:focus{border-color:#34d399}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.out{display:flex;justify-content:space-between;gap:10px;align-items:center;background:rgba(8,25,54,.8);border:1px solid rgba(167,139,250,.3);border-radius:12px;padding:10px 12px}
+.out span{color:#a5c8ea;font-size:.9rem}.out strong{color:#a7f3d0;white-space:nowrap}
+.warn{color:#fca5a5;font-weight:700;min-height:1.2em;white-space:pre-line}
+canvas.chart,section canvas{width:100%;background:rgba(4,12,30,.75);border:1px solid rgba(125,211,252,.25);border-radius:14px;margin-top:14px}
+.tblWrap{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;min-width:760px;width:100%}th,td{border:1px solid rgba(125,211,252,.25);padding:8px;text-align:center}th{background:rgba(14,42,84,.9)}
+td input{padding:6px;text-align:center}
+.phaseBar{display:flex;height:34px;border-radius:12px;overflow:hidden;margin-top:14px;border:1px solid rgba(125,211,252,.4)}
+#phaseBarA{background:linear-gradient(90deg,#059669,#34d399);transition:width .4s}#phaseBarB{background:linear-gradient(90deg,#7c3aed,#a78bfa);transition:width .4s}
+.btnRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#eventLog{max-height:190px;overflow:auto;background:rgba(4,12,30,.8);border-radius:12px;padding:10px 16px;border:1px solid rgba(125,211,252,.25)}
+footer{margin:22px 0 90px;text-align:center;color:#a5c8ea}footer a{font-weight:800}
+.refs{color:#c7dcf5}
+/* Sabouna */
+#sabBtn{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));inset-inline-end:18px;z-index:80;width:68px;height:68px;border-radius:50%;border:3px solid rgba(255,255,255,.65);cursor:pointer;background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b);box-shadow:0 12px 34px rgba(239,68,68,.55);animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.eye{position:absolute;top:24px;width:15px;height:19px;background:#fff;border-radius:50%;overflow:hidden}
+.eye.l{left:16px}.eye.r{right:16px}.pupil{position:absolute;width:8px;height:10px;background:#111827;border-radius:50%;left:3.5px;top:4px}
+#sabPanel{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom,0px));inset-inline-end:18px;z-index:81;width:min(390px,calc(100vw - 24px));max-height:72vh;display:none;flex-direction:column;background:rgba(7,17,40,.97);border:1px solid rgba(248,113,113,.55);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.65);overflow:hidden}
+#sabPanel.open{display:flex;animation:pop .28s ease}@keyframes pop{from{opacity:.35;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.sabHead{display:flex;align-items:center;gap:10px;padding:13px 15px;background:linear-gradient(100deg,rgba(153,27,27,.85),rgba(76,29,149,.85));font-weight:900}
+.sabHead button{margin-inline-start:auto;background:transparent;border:0;color:#fff;font-size:1.2rem;cursor:pointer;min-width:44px;min-height:44px}
+#sabMsgs{padding:13px;overflow:auto;display:flex;flex-direction:column;gap:9px;min-height:170px}
+.msg{padding:9px 12px;border-radius:14px;max-width:92%;white-space:pre-wrap}.msg.bot{background:rgba(56,189,248,.15);align-self:flex-start}.msg.me{background:rgba(52,211,153,.2);align-self:flex-end}
+.sugg{display:flex;gap:7px;flex-wrap:wrap;padding:0 13px 10px}.sugg button{min-height:42px;cursor:pointer;border:1px solid rgba(125,211,252,.55);background:rgba(14,42,84,.8);color:#bae6fd;border-radius:999px;padding:6px 11px;font-weight:700}
+.sabForm{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(125,211,252,.3)}.sabForm input{flex:1}
+@media(max-width:640px){.mz-scene{height:240px}.card,.hero{padding:15px}.kpis{grid-template-columns:repeat(2,1fr)}nav a{font-size:.84rem}section.card{scroll-margin-top:190px}}
+@media(forced-colors:active){h1,.kpi strong{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText;filter:none}.btn,.btn.ghost{forced-color-adjust:auto;border:1px solid ButtonText}nav,.card,.hero{border:1px solid CanvasText}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#bgCanvas,#mzGlow{display:none}}
+
+.privacy{margin:0;padding:0 13px 8px;color:#a5c8ea;font-size:.8rem}
+caption{caption-side:top;text-align:start;color:#a5c8ea;font-weight:700;padding:6px}
+.tblWrap:focus-visible{outline:3px solid #34d399}
+.phaseBar span{display:flex;align-items:center;justify-content:center;color:#04121f;font-weight:900;overflow:hidden}
+
+.stale{outline:2px dashed #f59e0b}.stale .kpi strong{color:#fcd34d}
+textarea{min-height:110px;font-family:ui-monospace,monospace}
+canvas.chart{width:100%;margin-top:14px;background:rgba(4,12,30,.65);border:1px solid rgba(125,211,252,.25);border-radius:14px}
+
+/* LAB 52 fixes */
+input,textarea,select{font-size:16px}
+#sabPanel{max-height:min(72vh,72dvh)}
+#sabMsgs{min-height:120px}
+section.card{scroll-margin-top:150px}
+input,select,textarea,button,a{scroll-margin-top:170px}
+@media(max-width:640px){section.card{scroll-margin-top:235px}input,select,textarea,button,a{scroll-margin-top:245px}}
+.ic{width:26px;height:26px;vertical-align:-6px;animation:icSpin 5s linear infinite;transform-origin:50% 50%}
+@keyframes icSpin{to{transform:rotate(360deg)}}
+.hero::before{mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.out strong{white-space:normal;text-align:end}
+.msg{unicode-bidi:plaintext}
+</style></head>
+<body>
+<div id="mzScroll"></div><div id="mzGlow"></div><canvas id="bgCanvas" aria-hidden="true"></canvas>
+<a class="skip" href="#dashboard" data-i18n="skip">تخطَّ إلى لوحة التحكم</a>
+<div class="wrap">
+<nav id="mainNav" data-i18n-aria="navAria" aria-label="أقسام المختبر"><a href="#dashboard" data-i18n="navDash">اللوحة</a><a href="#cycle" data-i18n="nav_cycle">الدورة</a><a href="#stage" data-i18n="nav_stage">المرحلة</a><a href="#cent" data-i18n="nav_cent">طرد مركزي</a><a href="#prop" data-i18n="nav_prop">المروحة</a><a href="#comb" data-i18n="nav_comb">الاحتراق</a><a href="#nozzle" data-i18n="nav_nozzle">الفوهة</a><a href="#rankine" data-i18n="nav_rankine">رانكين</a><a href="#csv" data-i18n="nav_csv">خريطة CSV</a><a href="#limits" data-i18n="navLimits">الحدود</a><a href="#export" data-i18n="navExport">تصدير</a><button class="btn" id="langBtn" data-i18n="langBtn">English</button></nav>
+<header class="hero">
+<div class="mz-scene"><canvas id="heroScene" role="img" data-i18n-aria="heroAria" aria-label="توربين متحرك"></canvas></div>
+<p class="eyebrow"><span data-i18n="brand">مختبرات مرتضى الهندسية والتقنية</span> · <span data-i18n="lab">المختبر 52</span></p>
+<h1><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#38bdf8" stroke-width="2"><circle cx="12" cy="12" r="3" fill="#34d399" stroke="none"/><path d="M12 2v7M12 15v7M2 12h7M15 12h7M5 5l5 5M14 14l5 5M19 5l-5 5M10 14l-5 5"/></g></svg> <span data-i18n="title">مختبر هندسة الدفع الجوي والآلات التوربينية</span></h1>
+<p class="lead" data-i18n="subtitle"></p>
+<p class="dev" data-i18n="dev">المطور مرتضى / Developer Mortada · Developer: MURTAZA</p>
+<div class="heroLinks"><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-i18n="unified">المنصة الموحدة للمختبرات</a>
+<a href="https://murtaza-omr.github.io/" data-i18n="platform">منصة المطور مرتضى</a></div>
+</header>
+<main id="main">
+<section class="card" id="dashboard" tabindex="-1"><h2 data-i18n="dash">لوحة التحكم الحية</h2>
+<p class="lead" data-i18n="dashLead"></p><div class="kpis"><div class="kpi"><span data-i18n="kpi_kSpec">الدفع النوعي N/(kg/s)</span><strong id="kSpec">—</strong></div><div class="kpi"><span data-i18n="kpi_kThrust">الدفع kN</span><strong id="kThrust">—</strong></div><div class="kpi"><span data-i18n="kpi_kTsfc">TSFC mg/(N·s)</span><strong id="kTsfc">—</strong></div><div class="kpi"><span data-i18n="kpi_kEtaO">كفاءة كلية %</span><strong id="kEtaO">—</strong></div><div class="kpi"><span data-i18n="kpi_kF">نسبة وقود/هواء</span><strong id="kF">—</strong></div><div class="kpi"><span data-i18n="kpi_kVe">نفث القلب m/s</span><strong id="kVe">—</strong></div><div class="kpi"><span data-i18n="kpi_kStagePR">نسبة ضغط/تمدد المرحلة</span><strong id="kStagePR">—</strong></div><div class="kpi"><span data-i18n="kpi_kReact">رد الفعل</span><strong id="kReact">—</strong></div><div class="kpi"><span data-i18n="kpi_kDH">De Haller</span><strong id="kDH">—</strong></div><div class="kpi"><span data-i18n="kpi_kCentPR">نسبة ضغط طرد مركزي</span><strong id="kCentPR">—</strong></div><div class="kpi"><span data-i18n="kpi_kPropEta">كفاءة قرص مثالية</span><strong id="kPropEta">—</strong></div><div class="kpi"><span data-i18n="kpi_kAFRst">AFR قياسية</span><strong id="kAFRst">—</strong></div><div class="kpi"><span data-i18n="kpi_kPhi">φ تكافؤ</span><strong id="kPhi">—</strong></div><div class="kpi"><span data-i18n="kpi_kTad">حرارة لهب تقريبية K</span><strong id="kTad">—</strong></div><div class="kpi"><span data-i18n="kpi_kNzM">ماخ فوهة مختار</span><strong id="kNzM">—</strong></div><div class="kpi"><span data-i18n="kpi_kCf">معامل دفع Cf</span><strong id="kCf">—</strong></div><div class="kpi"><span data-i18n="kpi_kRkEta">كفاءة رانكين %</span><strong id="kRkEta">—</strong></div><div class="kpi"><span data-i18n="kpi_kSurge">هامش surge تقريبي %</span><strong id="kSurge">—</strong></div></div>
+<p class="lead" id="dashSummary" aria-live="polite"></p><div class="btnRow"><button class="btn ghost" id="resetBtn" data-i18n="resetBtn">إعادة القيم الافتراضية</button></div>
+<canvas class="chart" id="dashChart" height="240" role="img" data-i18n-aria="chartDash" aria-label="مؤشرات مختارة" data-chart="chartDash"></canvas>
+<h3 data-i18n="eventLog">سجل أحداث الجلسة</h3><ul id="eventLog"></ul></section>
+<section class="card" id="cycle"><h2 data-i18n="title_cycle">١ · دورة التوربوجيت/التوربوفان</h2><p class="lead" data-i18n="lead_cycle">نموذج مبسّط موسوم: cp ثابت للبارد والساخن، توازن شغل التوربين = الضاغط + المروحة، فوهات منفصلة للقلب والمروحة، فحص اختناق وخنق، دفع ضغط عند الاختناق. ليست بيانات محرك مصنّع.</p><div class="grid"><label class="fld"><span data-i18n="f_cyMach">عدد ماخ الطيران (—)</span><input id="cyMach" type="number" step="any" value="0.8" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_cyTamb">حرارة الجو المحيط (K)</span><input id="cyTamb" type="number" step="any" value="223.15" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_cyPamb">ضغط الجو المحيط (kPa)</span><input id="cyPamb" type="number" step="any" value="26.5" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_cyRec">استرداد ضغط المدخل (—)</span><input id="cyRec" type="number" step="any" value="0.98" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_cyCPR">نسبة ضغط الضاغط الكلية (—)</span><input id="cyCPR" type="number" step="any" value="30" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_cyEtaC">كفاءة الضاغط الأيزنتروبية (—)</span><input id="cyEtaC" type="number" step="any" value="0.85" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_cyTIT">حرارة دخول التوربين TIT (K)</span><input id="cyTIT" type="number" step="any" value="1600" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_cyEtaB">كفاءة المحرقة (—)</span><input id="cyEtaB" type="number" step="any" value="0.99" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_cyLHV">القيمة الحرارية الدنيا للوقود (MJ/kg)</span><input id="cyLHV" type="number" step="any" value="43" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_cyEtaT">كفاءة التوربين الأيزنتروبية (—)</span><input id="cyEtaT" type="number" step="any" value="0.89" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_cyBPR">نسبة التجاوز BPR (0=توربوجيت) (—)</span><input id="cyBPR" type="number" step="any" value="8" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_cyFPR">نسبة ضغط المروحة (—)</span><input id="cyFPR" type="number" step="any" value="1.5" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_cyEtaF">كفاءة المروحة الأيزنتروبية (—)</span><input id="cyEtaF" type="number" step="any" value="0.9" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_cyEtaN">كفاءة الفوهة (على السرعة²) (—)</span><input id="cyEtaN" type="number" step="any" value="0.95" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_cyMdot">تدفق كتلة القلب (kg/s)</span><input id="cyMdot" type="number" step="any" value="50" inputmode="decimal" autocomplete="off"></label></div><p class="warn" id="cycleWarn" role="alert"></p><div class="outs"><div class="out"><span data-i18n="o_oCyV0">سرعة الطيران V₀</span><strong id="oCyV0">—</strong></div><div class="out"><span data-i18n="o_oCyTt2">حرارة كلية بعد المدخل Tt₂</span><strong id="oCyTt2">—</strong></div><div class="out"><span data-i18n="o_oCyPt2">ضغط كلي بعد المدخل Pt₂</span><strong id="oCyPt2">—</strong></div><div class="out"><span data-i18n="o_oCyT3">حرارة خروج الضاغط T₃</span><strong id="oCyT3">—</strong></div><div class="out"><span data-i18n="o_oCyPt3">ضغط خروج الضاغط Pt₃</span><strong id="oCyPt3">—</strong></div><div class="out"><span data-i18n="o_oCyF">نسبة وقود/هواء f</span><strong id="oCyF">—</strong></div><div class="out"><span data-i18n="o_oCyTf">حرارة خروج المروحة</span><strong id="oCyTf">—</strong></div><div class="out"><span data-i18n="o_oCyT5">حرارة خروج التوربين T₅</span><strong id="oCyT5">—</strong></div><div class="out"><span data-i18n="o_oCyPt5">ضغط خروج التوربين Pt₅</span><strong id="oCyPt5">—</strong></div><div class="out"><span data-i18n="o_oCyVe">سرعة نفث القلب</span><strong id="oCyVe">—</strong></div><div class="out"><span data-i18n="o_oCyVf">سرعة نفث المروحة</span><strong id="oCyVf">—</strong></div><div class="out"><span data-i18n="o_oCyChoke">حالة الخنق (قلب/مروحة)</span><strong id="oCyChoke">—</strong></div><div class="out"><span data-i18n="o_oCySpec">الدفع النوعي (لكل تدفق كلي)</span><strong id="oCySpec">—</strong></div><div class="out"><span data-i18n="o_oCyThrust">الدفع الكلي</span><strong id="oCyThrust">—</strong></div><div class="out"><span data-i18n="o_oCyTsfc">TSFC</span><strong id="oCyTsfc">—</strong></div><div class="out"><span data-i18n="o_oCyEtaTh">الكفاءة الحرارية</span><strong id="oCyEtaTh">—</strong></div><div class="out"><span data-i18n="o_oCyEtaP">الكفاءة الدفعية</span><strong id="oCyEtaP">—</strong></div><div class="out"><span data-i18n="o_oCyEtaO">الكفاءة الكلية</span><strong id="oCyEtaO">—</strong></div></div><canvas class="chart" id="cycleChart" height="260" role="img" data-i18n-aria="chartCycle" aria-label="١ · دورة التوربوجيت/التوربوفان" data-chart="chartCycle"></canvas></section><section class="card" id="stage"><h2 data-i18n="title_stage">٢ · مثلثات سرعة مرحلة محورية</h2><p class="lead" data-i18n="lead_stage">زوايا من المحور. أويلر للشغل، درجة رد الفعل، De Haller، معامل انتشار Lieblein، ونسبة ضغط المرحلة بكفاءة بوليتروبية. Ca ثابت عبر المرحلة (مبسّط موسوم).</p><label class="fld wide"><span data-i18n="stageMode">نوع المرحلة</span><select id="stMode"><option value="comp" data-i18n="stageComp">ضاغط</option><option value="turb" data-i18n="stageTurb">توربين</option></select></label><div class="grid"><label class="fld"><span data-i18n="f_stU">سرعة الشفرة U (m/s)</span><input id="stU" type="number" step="any" value="350" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_stCa">السرعة المحورية Ca (m/s)</span><input id="stCa" type="number" step="any" value="180" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_stA1">زاوية الدخول المطلقة α₁ (من المحور) (°)</span><input id="stA1" type="number" step="any" value="20" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_stB2">زاوية الخروج النسبية β₂ (من المحور) (°)</span><input id="stB2" type="number" step="any" value="40" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_stSigma">الصلابة σ (وتر/خطوة) (—)</span><input id="stSigma" type="number" step="any" value="1.2" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_stEtaP">الكفاءة البوليتروبية (—)</span><input id="stEtaP" type="number" step="any" value="0.9" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_stT01">حرارة الدخول الكلية T₀₁ (K)</span><input id="stT01" type="number" step="any" value="300" inputmode="decimal" autocomplete="off"></label></div><p class="warn" id="stageWarn" role="alert"></p><div class="outs"><div class="out"><span data-i18n="o_oStCth1">Cθ₁</span><strong id="oStCth1">—</strong></div><div class="out"><span data-i18n="o_oStCth2">Cθ₂</span><strong id="oStCth2">—</strong></div><div class="out"><span data-i18n="o_oStBeta1">β₁ النسبية</span><strong id="oStBeta1">—</strong></div><div class="out"><span data-i18n="o_oStAlpha2">α₂ المطلقة</span><strong id="oStAlpha2">—</strong></div><div class="out"><span data-i18n="o_oStW1">W₁ النسبية</span><strong id="oStW1">—</strong></div><div class="out"><span data-i18n="o_oStW2">W₂ النسبية</span><strong id="oStW2">—</strong></div><div class="out"><span data-i18n="o_oStWork">شغل أويلر النوعي</span><strong id="oStWork">—</strong></div><div class="out"><span data-i18n="o_oStDT">ΔT₀</span><strong id="oStDT">—</strong></div><div class="out"><span data-i18n="o_oStPR">نسبة ضغط/تمدد المرحلة</span><strong id="oStPR">—</strong></div><div class="out"><span data-i18n="o_oStReact">درجة رد الفعل</span><strong id="oStReact">—</strong></div><div class="out"><span data-i18n="o_oStDH">عدد De Haller ‏W₂/W₁</span><strong id="oStDH">—</strong></div><div class="out"><span data-i18n="o_oStDF">معامل انتشار Lieblein</span><strong id="oStDF">—</strong></div></div><canvas class="chart" id="stageChart" height="260" role="img" data-i18n-aria="chartStage" aria-label="٢ · مثلثات سرعة مرحلة محورية" data-chart="chartStage"></canvas></section><section class="card" id="cent"><h2 data-i18n="title_cent">٣ · ضاغط طرد مركزي</h2><p class="lead" data-i18n="lead_cent">سرعة طرف الدفّاعة، عامل انزلاق Stodola (زاوية الانحناء الخلفي من الاتجاه القطري)، شغل الإدخال بلا دوّار مسبق، ونسبة ضغط مع استرداد ناشر مبسّط موسوم.</p><div class="grid"><label class="fld"><span data-i18n="f_ceD">قطر الدفّاعة (m)</span><input id="ceD" type="number" step="any" value="0.4" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_ceN">سرعة الدوران (rpm)</span><input id="ceN" type="number" step="any" value="30000" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_ceZ">عدد الشفرات (—)</span><input id="ceZ" type="number" step="any" value="18" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_ceBs">الانحناء الخلفي (من القطري) (°)</span><input id="ceBs" type="number" step="any" value="30" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_cePhi">معامل التدفق φ=Cr₂/U₂ (—)</span><input id="cePhi" type="number" step="any" value="0.25" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_ceEta">كفاءة الضاغط الأيزنتروبية (—)</span><input id="ceEta" type="number" step="any" value="0.78" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_ceT01">حرارة الدخول الكلية (K)</span><input id="ceT01" type="number" step="any" value="288.15" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_ceP01">ضغط الدخول الكلي (kPa)</span><input id="ceP01" type="number" step="any" value="101.325" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_ceCpD">معامل استرداد الناشر Cp (—)</span><input id="ceCpD" type="number" step="any" value="0.6" inputmode="decimal" autocomplete="off"></label></div><p class="warn" id="centWarn" role="alert"></p><div class="outs"><div class="out"><span data-i18n="o_oCeU2">سرعة الطرف U₂</span><strong id="oCeU2">—</strong></div><div class="out"><span data-i18n="o_oCeMu">عامل انزلاق Stodola μ</span><strong id="oCeMu">—</strong></div><div class="out"><span data-i18n="o_oCeCr2">Cr₂ الشعاعية</span><strong id="oCeCr2">—</strong></div><div class="out"><span data-i18n="o_oCeCth2">Cθ₂</span><strong id="oCeCth2">—</strong></div><div class="out"><span data-i18n="o_oCeWork">شغل الإدخال النوعي</span><strong id="oCeWork">—</strong></div><div class="out"><span data-i18n="o_oCeT02">حرارة الخروج الكلية T₀₂</span><strong id="oCeT02">—</strong></div><div class="out"><span data-i18n="o_oCePR">نسبة ضغط الضاغط (كلية)</span><strong id="oCePR">—</strong></div><div class="out"><span data-i18n="o_oCeP2">ضغط ساكن عند خروج الدفّاعة</span><strong id="oCeP2">—</strong></div><div class="out"><span data-i18n="o_oCeP3">ضغط ساكن بعد الناشر (مبسّط)</span><strong id="oCeP3">—</strong></div><div class="out"><span data-i18n="o_oCePRd">نسبة ضغط ساكن بعد الناشر إلى Pt₁</span><strong id="oCePRd">—</strong></div></div><canvas class="chart" id="centChart" height="260" role="img" data-i18n-aria="chartCent" aria-label="٣ · ضاغط طرد مركزي" data-chart="chartCent"></canvas></section><section class="card" id="prop"><h2 data-i18n="title_prop">٤ · قرص مروحة/مروحة دفع (نظرية الزخم)</h2><p class="lead" data-i18n="lead_prop">نظرية قرص مثالي موسومة الحدود: لا خسائر شفرات ولا دوّار خلفي ولا انضغاطية. وضع إدخال: دفع مطلوب أو قدرة عمود مثالية متاحة (حد أعلى).</p><label class="fld wide"><span data-i18n="propMode">وضع الإدخال</span><select id="prMode"><option value="thrust" data-i18n="propThrustMode">دفع مطلوب</option><option value="power" data-i18n="propPowerMode">قدرة مثالية متاحة</option></select></label><div class="grid"><label class="fld"><span data-i18n="f_prD">قطر المروحة (m)</span><input id="prD" type="number" step="any" value="3" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_prThrust">الدفع المطلوب (وضع الدفع) (N)</span><input id="prThrust" type="number" step="any" value="10000" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_prPower">قدرة العمود (وضع القدرة = مثالية متاحة) (kW)</span><input id="prPower" type="number" step="any" value="650" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_prV0">سرعة الطيران (m/s)</span><input id="prV0" type="number" step="any" value="50" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_prRho">كثافة الهواء (kg/m³)</span><input id="prRho" type="number" step="any" value="1.225" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_prN">سرعة الدوران n (rev/s)</span><input id="prN" type="number" step="any" value="20" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_prA">سرعة الصوت (m/s)</span><input id="prA" type="number" step="any" value="340" inputmode="decimal" autocomplete="off"></label></div><p class="warn" id="propWarn" role="alert"></p><div class="outs"><div class="out"><span data-i18n="o_oPrArea">مساحة القرص</span><strong id="oPrArea">—</strong></div><div class="out"><span data-i18n="o_oPrVi">السرعة المستحثة vi</span><strong id="oPrVi">—</strong></div><div class="out"><span data-i18n="o_oPrThrust">الدفع</span><strong id="oPrThrust">—</strong></div><div class="out"><span data-i18n="o_oPrPideal">القدرة المثالية</span><strong id="oPrPideal">—</strong></div><div class="out"><span data-i18n="o_oPrEtaI">الكفاءة المثالية V₀/(V₀+vi)</span><strong id="oPrEtaI">—</strong></div><div class="out"><span data-i18n="o_oPrEtaP">كفاءة الدفع TV₀/P</span><strong id="oPrEtaP">—</strong></div><div class="out"><span data-i18n="o_oPrFM">معامل الجودة عند الحالة المدخلة Pideal/Pshaft</span><strong id="oPrFM">—</strong></div><div class="out"><span data-i18n="o_oPrFMh">FM تحويم T^1.5/(√(2ρA)·P) موسوم</span><strong id="oPrFMh">—</strong></div><div class="out"><span data-i18n="o_oPrJ">نسبة التقدم J</span><strong id="oPrJ">—</strong></div><div class="out"><span data-i18n="o_oPrTipM">ماخ الطرف الحلزوني</span><strong id="oPrTipM">—</strong></div></div><canvas class="chart" id="propChart" height="260" role="img" data-i18n-aria="chartProp" aria-label="٤ · قرص مروحة/مروحة دفع (نظرية الزخم)" data-chart="chartProp"></canvas></section><section class="card" id="comb"><h2 data-i18n="title_comb">٥ · قياسيات الاحتراق ودرجة حرارة اللهب</h2><p class="lead" data-i18n="lead_comb">وقود عام CxHyOz، احتراق كامل، هواء جاف N₂/O₂=3.76. درجة حرارة اللهب تقريب cp ثابت بلا تفكك — موسومة صراحة، ليست قياساً.</p><div class="grid"><label class="fld"><span data-i18n="f_coX">ذرات الكربون x (—)</span><input id="coX" type="number" step="any" value="12" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_coY">ذرات الهيدروجين y (—)</span><input id="coY" type="number" step="any" value="23" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_coZ">ذرات الأكسجين z (—)</span><input id="coZ" type="number" step="any" value="0" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_coAFR">نسبة هواء/وقود فعلية (kg/kg)</span><input id="coAFR" type="number" step="any" value="50" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_coTreact">حرارة المتفاعلات (هواء مضغوط) (K)</span><input id="coTreact" type="number" step="any" value="700" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_coCpP">cp النواتج (ثابت، تقريب) (J/(kg·K))</span><input id="coCpP" type="number" step="any" value="1200" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_coEta">كفاءة الاحتراق (—)</span><input id="coEta" type="number" step="any" value="0.99" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_coLHV">القيمة الحرارية الدنيا (MJ/kg)</span><input id="coLHV" type="number" step="any" value="43" inputmode="decimal" autocomplete="off"></label></div><p class="warn" id="combWarn" role="alert"></p><div class="outs"><div class="out"><span data-i18n="o_oCoO2">O₂ قياسي لكل مول وقود</span><strong id="oCoO2">—</strong></div><div class="out"><span data-i18n="o_oCoMfuel">الكتلة المولية للوقود</span><strong id="oCoMfuel">—</strong></div><div class="out"><span data-i18n="o_oCoAFRst">AFR قياسية</span><strong id="oCoAFRst">—</strong></div><div class="out"><span data-i18n="o_oCoPhi">نسبة التكافؤ φ</span><strong id="oCoPhi">—</strong></div><div class="out"><span data-i18n="o_oCoTad">حرارة لهب تقريبية (cp ثابت، بلا تفكك)</span><strong id="oCoTad">—</strong></div><div class="out"><span data-i18n="o_oCoCO2">CO₂ لكل كغ وقود</span><strong id="oCoCO2">—</strong></div><div class="out"><span data-i18n="o_oCoProd">نواتج لكل مول وقود CO₂/H₂O/O₂/N₂</span><strong id="oCoProd">—</strong></div></div><canvas class="chart" id="combChart" height="260" role="img" data-i18n-aria="chartComb" aria-label="٥ · قياسيات الاحتراق ودرجة حرارة اللهب" data-chart="chartComb"></canvas></section><section class="card" id="nozzle"><h2 data-i18n="title_nozzle">٦ · فوهة أيزنتروبية (ديناميكا غاز تعليمية)</h2><p class="lead" data-i18n="lead_nozzle">ديناميكا غاز عامة تعليمية فقط: ماخ الخروج من نسبة الضغط، فرعا A/A* دون/فوق الصوتي، تدفق مخنوق، ومعامل دفع. لا تصميم فوهة ولا تصنيع.</p><label class="fld wide"><span data-i18n="nzBranch">فرع Ae/At المختار</span><select id="nzBranchSel"><option value="sup" data-i18n="nzSup">فوق صوتي</option><option value="sub" data-i18n="nzSub">دون صوتي</option></select></label><div class="grid"><label class="fld"><span data-i18n="f_nzPt">الضغط الكلي عند الدخول (kPa)</span><input id="nzPt" type="number" step="any" value="500" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_nzTt">الحرارة الكلية عند الدخول (K)</span><input id="nzTt" type="number" step="any" value="1200" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_nzPb">الضغط الخلفي (kPa)</span><input id="nzPb" type="number" step="any" value="100" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_nzAt">مساحة الحلق At (m²)</span><input id="nzAt" type="number" step="any" value="0.01" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_nzRatio">نسبة المساحة Ae/At (—)</span><input id="nzRatio" type="number" step="any" value="1.5" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_nzGamma">نسبة الحرارة النوعية γ (—)</span><input id="nzGamma" type="number" step="any" value="1.33" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_nzR">ثابت الغاز R (J/(kg·K))</span><input id="nzR" type="number" step="any" value="287.05" inputmode="decimal" autocomplete="off"></label></div><p class="warn" id="nozzleWarn" role="alert"></p><div class="outs"><div class="out"><span data-i18n="o_oNzNPR">نسبة ضغط الفوهة Pt/Pb</span><strong id="oNzNPR">—</strong></div><div class="out"><span data-i18n="o_oNzCrit">نسبة الضغط الحرجة للخنق</span><strong id="oNzCrit">—</strong></div><div class="out"><span data-i18n="o_oNzChoked">مخنوقة؟</span><strong id="oNzChoked">—</strong></div><div class="out"><span data-i18n="o_oNzMePb">ماخ خروج أيزنتروبي إلى Pb</span><strong id="oNzMePb">—</strong></div><div class="out"><span data-i18n="o_oNzMsub">فرع دون صوتي لـ Ae/At</span><strong id="oNzMsub">—</strong></div><div class="out"><span data-i18n="o_oNzMsup">فرع فوق صوتي لـ Ae/At</span><strong id="oNzMsup">—</strong></div><div class="out"><span data-i18n="o_oNzMsel">ماخ الفرع المختار</span><strong id="oNzMsel">—</strong></div><div class="out"><span data-i18n="o_oNzPe">ضغط خروج الفرع المختار</span><strong id="oNzPe">—</strong></div><div class="out"><span data-i18n="o_oNzVe">سرعة خروج الفرع المختار</span><strong id="oNzVe">—</strong></div><div class="out"><span data-i18n="o_oNzMdot">تدفق الكتلة</span><strong id="oNzMdot">—</strong></div><div class="out"><span data-i18n="o_oNzCf">معامل الدفع Cf</span><strong id="oNzCf">—</strong></div></div><canvas class="chart" id="nozzleChart" height="260" role="img" data-i18n-aria="chartNozzle" aria-label="٦ · فوهة أيزنتروبية (ديناميكا غاز تعليمية)" data-chart="chartNozzle"></canvas></section><section class="card" id="rankine"><h2 data-i18n="title_rankine">٧ · دورة رانكين بخارية (قيم جداول بخار تُدخلها)</h2><p class="lead" data-i18n="lead_rankine">أدخل h وs من جداول بخار حقيقية — المختبر لا يحتوي جداول بخار وهمية ولا يخترع خصائص. القيم المعبأة افتراضياً أمثلة تعليمية توضيحية ليست من محطة حقيقية. إعادة تسخين اختيارية بقيمك (h₂s/s₂ تصبح خروج HP).</p><label class="fld wide"><span data-i18n="rkReheat">تفعيل إعادة التسخين</span><input id="rkReheatOn" type="checkbox" style="width:auto;min-height:28px"></label><div class="grid"><label class="fld"><span data-i18n="f_rkH1">h₁ دخول التوربين (جداول بخار) (kJ/kg)</span><input id="rkH1" type="number" step="any" value="3400" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_rkS1">s₁ دخول التوربين (kJ/(kg·K))</span><input id="rkS1" type="number" step="any" value="6.8" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_rkH2s">h₂s خروج أيزنتروبي (HP عند إعادة التسخين) (kJ/kg)</span><input id="rkH2s" type="number" step="any" value="2100" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_rkS2">s₂ خروج فعلي (HP عند إعادة التسخين) (kJ/(kg·K))</span><input id="rkS2" type="number" step="any" value="7.0" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_rkEtaT">كفاءة التوربين الأيزنتروبية (—)</span><input id="rkEtaT" type="number" step="any" value="0.85" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_rkH3">h₃ سائل المكثف (kJ/kg)</span><input id="rkH3" type="number" step="any" value="180" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_rkV3">v₃ حجم نوعي للسائل (m³/kg)</span><input id="rkV3" type="number" step="any" value="0.001" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_rkPb">ضغط الغلاية (MPa)</span><input id="rkPb" type="number" step="any" value="10" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_rkPc">ضغط المكثف (kPa)</span><input id="rkPc" type="number" step="any" value="10" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_rkEtaP">كفاءة المضخة (—)</span><input id="rkEtaP" type="number" step="any" value="0.8" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_rkPower">قدرة المحطة المستهدفة (MW)</span><input id="rkPower" type="number" step="any" value="100" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_rkHb">h إعادة التسخين/دخول LP (إن فُعّلت) (kJ/kg)</span><input id="rkHb" type="number" step="any" value="3500" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_rkHcs">h خروج LP الأيزنتروبي (إن فُعّلت) (kJ/kg)</span><input id="rkHcs" type="number" step="any" value="2200" inputmode="decimal" autocomplete="off"></label></div><p class="warn" id="rankineWarn" role="alert"></p><div class="outs"><div class="out"><span data-i18n="o_oRkH2">h خروج التوربين الفعلي (LP عند إعادة التسخين)</span><strong id="oRkH2">—</strong></div><div class="out"><span data-i18n="o_oRkWt">شغل التوربين النوعي</span><strong id="oRkWt">—</strong></div><div class="out"><span data-i18n="o_oRkWp">شغل المضخة النوعي</span><strong id="oRkWp">—</strong></div><div class="out"><span data-i18n="o_oRkH4">h₄ بعد المضخة</span><strong id="oRkH4">—</strong></div><div class="out"><span data-i18n="o_oRkQin">حرارة مدخلة نوعية</span><strong id="oRkQin">—</strong></div><div class="out"><span data-i18n="o_oRkQout">حرارة مرفوضة نوعية</span><strong id="oRkQout">—</strong></div><div class="out"><span data-i18n="o_oRkWnet">شغل صافٍ نوعي</span><strong id="oRkWnet">—</strong></div><div class="out"><span data-i18n="o_oRkEta">كفاءة الدورة</span><strong id="oRkEta">—</strong></div><div class="out"><span data-i18n="o_oRkSSC">استهلاك بخار نوعي</span><strong id="oRkSSC">—</strong></div><div class="out"><span data-i18n="o_oRkMdot">تدفق بخار للقدرة المستهدفة</span><strong id="oRkMdot">—</strong></div><div class="out"><span data-i18n="o_oRkQcond">واجب المكثف</span><strong id="oRkQcond">—</strong></div></div><canvas class="chart" id="rankineChart" height="260" role="img" data-i18n-aria="chartRankine" aria-label="٧ · دورة رانكين بخارية (قيم جداول بخار تُدخلها)" data-chart="chartRankine"></canvas></section><section class="card" id="csv"><h2 data-i18n="title_csv">٨ · خريطة ضاغط CSV صارمة</h2><p class="lead" data-i18n="lead_csv">ترويسة exact: corrected_flow_kg_s,pressure_ratio — رفض غير الرقمي/السالب/المكرر/الضخم مع أرقام الأسطر، بلا تطبيع صامت. ملاءمة تربيعية R² وهامش surge تقريبي موسوم. يلزم 3 صفوف على الأقل. العيّنة المدمجة اصطناعية موسومة.</p><div class="grid"><label class="fld"><span data-i18n="f_cvFlowOp">تدفق مصحح لنقطة التشغيل (kg/s)</span><input id="cvFlowOp" type="number" step="any" value="50" inputmode="decimal" autocomplete="off"></label><label class="fld"><span data-i18n="f_cvPrOp">نسبة ضغط نقطة التشغيل (—)</span><input id="cvPrOp" type="number" step="any" value="24" inputmode="decimal" autocomplete="off"></label></div><label class="fld wide"><span data-i18n="csvTextLabel">نص CSV</span><textarea id="csvText" dir="ltr" spellcheck="false" aria-describedby="csvWarn"></textarea></label><label class="fld wide"><span data-i18n="csvFileLabel">أو ارفع ملف CSV</span><input id="csvFile" type="file" accept=".csv,text/csv"></label><div class="btnRow"><button class="btn" id="csvAnalyseBtn" data-i18n="csvAnalyse">حلّل CSV</button><button class="btn ghost" id="csvSampleBtn" data-i18n="csvSample">عيّنة اصطناعية (موسومة)</button><button class="btn ghost" id="csvClearBtn" data-i18n="csvClear">مسح CSV</button></div><p class="lead" data-i18n="csvNote"></p><p class="lead" id="csvFileName" aria-live="polite"></p><p class="warn" id="csvWarn" role="alert"></p><div class="outs"><div class="out"><span data-i18n="o_oCvN">عدد النقاط</span><strong id="oCvN">—</strong></div><div class="out"><span data-i18n="o_oCvA">معامل a (تربيعي)</span><strong id="oCvA">—</strong></div><div class="out"><span data-i18n="o_oCvB">معامل b (خطي)</span><strong id="oCvB">—</strong></div><div class="out"><span data-i18n="o_oCvC">معامل c (ثابت)</span><strong id="oCvC">—</strong></div><div class="out"><span data-i18n="o_oCvR2">R²</span><strong id="oCvR2">—</strong></div><div class="out"><span data-i18n="o_oCvFitOp">PR ملائمة عند تدفق التشغيل</span><strong id="oCvFitOp">—</strong></div><div class="out"><span data-i18n="o_oCvMargin">هامش surge تقريبي (ضغط)</span><strong id="oCvMargin">—</strong></div><div class="out"><span data-i18n="o_oCvSource">مصدر البيانات</span><strong id="oCvSource">—</strong></div></div><canvas class="chart" id="csvChart" height="260" role="img" data-i18n-aria="chartCsv" aria-label="٨ · خريطة ضاغط CSV صارمة" data-chart="chartCsv"></canvas></section>
+<section class="card" id="limits"><h2 data-i18n="limits">حدود النموذج والتنبيه التعليمي</h2>
+<p class="lead" data-i18n="limitsBody"></p></section>
+<section class="card" id="export"><h2 data-i18n="export">تصدير النتائج</h2>
+<p class="lead" data-i18n="exportLead"></p>
+<div class="btnRow"><button class="btn" id="dlCsv" data-i18n="dlCsv">تنزيل CSV</button>
+<button class="btn ghost" id="dlJson" data-i18n="dlJson">تنزيل JSON</button></div></section>
+</main>
+<footer><p><span data-i18n="contact">التواصل</span>: <a href="https://instagram.com/hd34" target="_blank" rel="noopener">Instagram @hd34</a> ·
+<a href="tel:+17633422732" dir="ltr">+17633422732</a> · <a href="tel:+447576061496" dir="ltr">+447576061496</a></p>
+<p class="dev" data-i18n="dev">المطور مرتضى / Developer Mortada · Developer: MURTAZA</p>
+<p data-i18n="footerNote"></p></footer>
+</div>
+<button id="sabBtn" aria-haspopup="dialog" aria-controls="sabPanel" aria-expanded="false" aria-label="فتح صابونة AI"><span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span></button>
+<div id="sabPanel" role="dialog" aria-modal="false" aria-labelledby="sabTitle">
+<div class="sabHead"><span id="sabTitle" data-i18n="sabTitle">صابونة AI</span><button id="sabClose" data-i18n-aria="sabClose" aria-label="إغلاق صابونة">×</button></div>
+<div id="sabMsgs" aria-live="polite"></div>
+<div class="sugg" id="sugg"></div>
+<p class="privacy" data-i18n="sabPrivacy"></p>
+<div class="sabForm"><input id="chatInput" dir="auto" data-i18n-ph="sabPlaceholder" data-i18n-aria="chatAria" aria-label="سؤال لصابونة AI" placeholder="اسأل…"><button class="btn" id="chatSend" data-i18n="sabSend">إرسال</button></div>
+</div>
+<script>
+"use strict";
+const I18N={"skip": ["تخطَّ إلى لوحة التحكم", "Skip to dashboard"], "brand": ["مختبرات مرتضى الهندسية والتقنية", "MURTAZA ENGINEERING & TECHNOLOGY LABS"], "lab": ["المختبر 52", "LAB 52"], "title": ["مختبر هندسة الدفع الجوي والآلات التوربينية", "Aerospace Propulsion & Turbomachinery Engineering Lab"], "subtitle": ["دورة توربوجيت/توربوفان بتوازن شغل، مثلثات سرعة مرحلة محورية، ضاغط طرد مركزي بانزلاق Stodola، قرص مروحة بنظرية الزخم، قياسيات احتراق، فوهة أيزنتروبية، رانكين بقيم جداول بخار تُدخلها، وخريطة ضاغط CSV صارمة — حسابات حية بمدخلاتك، نماذج مبسطة موسومة وحدود موثقة.", "Turbojet/turbofan cycle with work balance, axial-stage velocity triangles, centrifugal compressor with Stodola slip, actuator-disk momentum theory, combustion stoichiometry, isentropic nozzle, Rankine from your steam-table values, and a strict compressor-map CSV — live calculations from your inputs, labelled simplified models, documented limits."], "dev": ["المطور مرتضى / Developer Mortada · Developer: MURTAZA", "المطور مرتضى / Developer Mortada · Developer: MURTAZA"], "unified": ["المنصة الموحدة للمختبرات", "Unified labs platform"], "platform": ["منصة المطور مرتضى", "Developer Mortada platform"], "navDash": ["اللوحة", "Dashboard"], "navLimits": ["الحدود", "Limits"], "navExport": ["تصدير", "Export"], "langBtn": ["English", "العربية"], "dash": ["لوحة التحكم الحية", "Live dashboard"], "dashLead": ["18 مؤشراً محسوباً الآن من مدخلات الأقسام أدناه. القيم الافتراضية أمثلة تعليمية قابلة للتحرير، ليست بيانات مصنّع ولا قياسات. أي قسم غير صالح يمسح مؤشراته ويظهر تحذيراً ثنائي اللغة بدل إبقاء قيم قديمة. هامش surge من عيّنة CSV اصطناعية موسومة حتى تستبدلها ببياناتك.", "18 indicators computed now from the section inputs below. Defaults are editable educational examples, not manufacturer data or measurements. An invalid section clears its indicators and shows a bilingual warning instead of stale values. Surge margin comes from the labelled synthetic CSV sample until you replace it with your data."], "dashOk": ["كل الأقسام صالحة — المؤشرات حية من مدخلاتك.", "All sections valid — indicators are live from your inputs."], "eventLog": ["سجل أحداث الجلسة", "Session event log"], "limits": ["حدود النموذج والتنبيه التعليمي", "Model limits & educational disclaimer"], "limitsBody": ["تعليمي فقط: ليس تصميم محرك ولا تصنيعاً ولا اعتماد سلامة، وليس بيانات مصنّع، ولا بديل مهندس دفع/توربينات مرخّص واختبار فعلي. كل النماذج مبسطة موسومة: cp ثابت، بلا خسائر مدخل/قنوات إلا ما تدخله، بلا تبريد شفرات ولا تسرب ولا خرائط مكوّنات حقيقية، قرص مثالي بلا خسائر شفرات، لهب cp ثابت بلا تفكك، رانكين من قيم جداول بخار تُدخلها أنت فقط. التفاصيل في docs/MODEL_NOTES.md والمراجع في docs/REFERENCES.md داخل المستودع.", "Educational only: not engine design, manufacturing, or safety certification, not manufacturer data, and no substitute for a licensed propulsion/turbomachinery engineer and real testing. All models are labelled simplifications: constant cp, no inlet/duct losses beyond what you enter, no blade cooling, leakage, or real component maps, ideal disk with no blade losses, constant-cp flame with no dissociation, Rankine only from steam-table values you enter. Details in docs/MODEL_NOTES.md and references in docs/REFERENCES.md in the repository."], "export": ["تصدير النتائج", "Export results"], "exportLead": ["CSV/JSON بكل المدخلات والنتائج المعروضة مع الوحدات ووسوم المصدر (مدخلاتك مقابل عيّنة اصطناعية). خلايا CSV مهربة من حقن الصيغ والأرقام السالبة تبقى رقمية.", "CSV/JSON with all entered inputs and displayed results, units, and source labels (your inputs vs synthetic sample). CSV cells are formula-injection-safe and negative numbers stay numeric."], "dlCsv": ["تنزيل CSV", "Download CSV"], "dlJson": ["تنزيل JSON", "Download JSON"], "stageMode": ["نوع المرحلة", "Stage type"], "stageComp": ["ضاغط", "Compressor"], "stageTurb": ["توربين", "Turbine"], "propMode": ["وضع الإدخال", "Input mode"], "propThrustMode": ["دفع مطلوب", "Required thrust"], "propPowerMode": ["قدرة مثالية متاحة", "Ideal power available"], "nzBranch": ["فرع Ae/At المختار", "Selected Ae/At branch"], "nzSub": ["دون صوتي", "Subsonic"], "nzSup": ["فوق صوتي", "Supersonic"], "rkReheat": ["تفعيل إعادة التسخين", "Enable reheat"], "csvTextLabel": ["نص CSV (corrected_flow_kg_s,pressure_ratio)", "CSV text (corrected_flow_kg_s,pressure_ratio)"], "csvFileLabel": ["أو ارفع ملف CSV", "Or upload a CSV file"], "csvAnalyse": ["حلّل CSV", "Analyse CSV"], "csvSample": ["عيّنة اصطناعية (موسومة)", "Synthetic sample (labelled)"], "csvClear": ["مسح CSV", "Clear CSV"], "csvNote": ["العيّنة المدمجة اصطناعية مولّدة ببذرة ثابتة وموسومة اصطناعية في الواجهة والتصدير؛ تعديل النص بعد التحليل يلغي النتائج حتى تعيد التحليل. هامش surge تقريب موسوم يعامل منحنى الملاءمة كحد surge تقديري عند نفس التدفق المصحح — ليس خط surge مقاساً.", "The built-in sample is synthetic, generated with a fixed seed and labelled synthetic in the UI and exports; editing the text after analysis invalidates results until you re-analyse. Surge margin is a labelled approximation treating the fitted curve as an estimated surge boundary at the same corrected flow — not a measured surge line."], "contact": ["التواصل", "Contact"], "footerNote": ["تعليمي فقط — نماذج مبسطة موسومة، ليست بيانات مصنّع ولا تصميماً ولا اعتماد سلامة.", "Educational only — labelled simplified models, not manufacturer data, design, or safety certification."], "sabTitle": ["صابونة AI", "Sabouna AI"], "sabPlaceholder": ["اسأل عن الدفع أو المرحلة أو الخريطة… أو سؤالاً عاماً", "Ask about thrust, the stage, the map… or a general question"], "sabSend": ["إرسال", "Send"], "sabClose": ["إغلاق صابونة", "Close Sabouna"], "sabOpen": ["فتح صابونة AI", "Open Sabouna AI"], "sabPrivacy": ["أسئلة المختبر المعروفة (دفع، مرحلة، خريطة…) تُجاب محلياً من قيمك الحية ولا تُرسل؛ ما عداها يذهب لخادم صابونة. بلا أي حقل مفتاح API.", "Recognised lab questions (thrust, stage, map…) are answered locally from your live values and are not sent; anything else goes to the Sabouna server. No API-key field, ever."], "resetBtn": ["إعادة القيم الافتراضية", "Reset defaults"], "navAria": ["أقسام المختبر", "Lab sections"], "heroAria": ["توربين متحرك بشفرات دوّارة وجسيمات تدفق هواء", "Animated turbine with rotating blades and airflow particles"], "chatAria": ["سؤال لصابونة AI", "Question for Sabouna AI"], "chartCycle": ["حرارات محطات الدورة الكلية", "Cycle station total temperatures"], "chartStage": ["مخطط مثلثات السرعة", "Velocity-triangle diagram"], "chartCent": ["نسبة الضغط مقابل سرعة الدوران (مسح محسوب)", "Pressure ratio vs rotational speed (computed sweep)"], "chartProp": ["القدرة المثالية مقابل سرعة الطيران (دفع ثابت)", "Ideal power vs flight speed (fixed thrust)"], "chartComb": ["حرارة اللهب التقريبية مقابل φ", "Approx. flame temperature vs φ"], "chartNozzle": ["A/A* مقابل ماخ", "A/A* vs Mach"], "chartRankine": ["طاقات رانكين النوعية", "Rankine specific energies"], "chartCsv": ["خريطة الضاغط: نقاط وملاءمة تربيعية", "Compressor map: points & quadratic fit"], "chartDash": ["مؤشرات مختارة (قيم محوّلة موسومة على الأعمدة)", "Selected indicators (labelled transformed values)"], "nav_cycle": ["الدورة", "Cycle"], "title_cycle": ["١ · دورة التوربوجيت/التوربوفان", "1 · Turbojet / Turbofan Cycle"], "lead_cycle": ["نموذج مبسّط موسوم: cp ثابت للبارد والساخن، توازن شغل التوربين = الضاغط + المروحة، فوهات منفصلة للقلب والمروحة، فحص اختناق وخنق، دفع ضغط عند الاختناق. ليست بيانات محرك مصنّع.", "Labelled simplified model: constant cold/hot cp, turbine work balance = compressor + fan, separate core/fan nozzles, choking check, pressure thrust when choked. Not manufacturer engine data."], "nav_stage": ["المرحلة", "Stage"], "title_stage": ["٢ · مثلثات سرعة مرحلة محورية", "2 · Axial Stage Velocity Triangles"], "lead_stage": ["زوايا من المحور. أويلر للشغل، درجة رد الفعل، De Haller، معامل انتشار Lieblein، ونسبة ضغط المرحلة بكفاءة بوليتروبية. Ca ثابت عبر المرحلة (مبسّط موسوم).", "Angles measured from axial. Euler work, degree of reaction, De Haller number, Lieblein diffusion factor, stage pressure ratio via polytropic efficiency. Constant Ca across the stage (labelled simplification)."], "nav_cent": ["طرد مركزي", "Centrifugal"], "title_cent": ["٣ · ضاغط طرد مركزي", "3 · Centrifugal Compressor"], "lead_cent": ["سرعة طرف الدفّاعة، عامل انزلاق Stodola (زاوية الانحناء الخلفي من الاتجاه القطري)، شغل الإدخال بلا دوّار مسبق، ونسبة ضغط مع استرداد ناشر مبسّط موسوم.", "Impeller tip speed, Stodola slip factor (backsweep measured from radial), work input with no inlet pre-whirl, pressure ratio with labelled simplified diffuser recovery."], "nav_prop": ["المروحة", "Propeller"], "title_prop": ["٤ · قرص مروحة/مروحة دفع (نظرية الزخم)", "4 · Propeller / Fan Actuator Disk (Momentum Theory)"], "lead_prop": ["نظرية قرص مثالي موسومة الحدود: لا خسائر شفرات ولا دوّار خلفي ولا انضغاطية. وضع إدخال: دفع مطلوب أو قدرة عمود مثالية متاحة (حد أعلى).", "Labelled ideal-disk limits: no blade losses, no wake rotation, incompressible. Input mode: required thrust, or available ideal shaft power (upper bound)."], "nav_comb": ["الاحتراق", "Combustion"], "title_comb": ["٥ · قياسيات الاحتراق ودرجة حرارة اللهب", "5 · Combustion Stoichiometry & Flame Temperature"], "lead_comb": ["وقود عام CxHyOz، احتراق كامل، هواء جاف N₂/O₂=3.76. درجة حرارة اللهب تقريب cp ثابت بلا تفكك — موسومة صراحة، ليست قياساً.", "Generic fuel CxHyOz, complete combustion, dry air N₂/O₂ = 3.76. Flame temperature is a constant-cp approximation with no dissociation — explicitly labelled, not a measurement."], "nav_nozzle": ["الفوهة", "Nozzle"], "title_nozzle": ["٦ · فوهة أيزنتروبية (ديناميكا غاز تعليمية)", "6 · Isentropic Nozzle (Educational Gas Dynamics)"], "lead_nozzle": ["ديناميكا غاز عامة تعليمية فقط: ماخ الخروج من نسبة الضغط، فرعا A/A* دون/فوق الصوتي، تدفق مخنوق، ومعامل دفع. لا تصميم فوهة ولا تصنيع.", "Generic educational gas dynamics only: exit Mach from pressure ratio, sub/supersonic A/A* branches, choked mass flow, thrust coefficient. No nozzle design or manufacturing."], "nav_rankine": ["رانكين", "Rankine"], "title_rankine": ["٧ · دورة رانكين بخارية (قيم جداول بخار تُدخلها)", "7 · Steam Rankine Cycle (Your Steam-Table Values)"], "lead_rankine": ["أدخل h وs من جداول بخار حقيقية — المختبر لا يحتوي جداول بخار وهمية ولا يخترع خصائص. القيم المعبأة افتراضياً أمثلة تعليمية توضيحية ليست من محطة حقيقية. إعادة تسخين اختيارية بقيمك (h₂s/s₂ تصبح خروج HP).", "Enter h and s from real steam tables — this lab contains no fake steam tables and invents no properties. Prefilled defaults are illustrative educational examples, not a real plant. Optional reheat with your values (h₂s/s₂ become the HP exit)."], "nav_csv": ["خريطة CSV", "Map CSV"], "title_csv": ["٨ · خريطة ضاغط CSV صارمة", "8 · Strict Compressor-Map CSV"], "lead_csv": ["ترويسة exact: corrected_flow_kg_s,pressure_ratio — رفض غير الرقمي/السالب/المكرر/الضخم مع أرقام الأسطر، بلا تطبيع صامت. ملاءمة تربيعية R² وهامش surge تقريبي موسوم. يلزم 3 صفوف على الأقل. العيّنة المدمجة اصطناعية موسومة.", "Exact header corrected_flow_kg_s,pressure_ratio — non-numeric/negative/duplicate/oversize rows rejected with line numbers, no silent normalisation. Quadratic fit with R² and labelled approximate surge margin. At least 3 rows required. The built-in sample is labelled synthetic."], "f_cyMach": ["عدد ماخ الطيران (—)", "Flight Mach (—)"], "f_cyTamb": ["حرارة الجو المحيط (K)", "Ambient temperature (K)"], "f_cyPamb": ["ضغط الجو المحيط (kPa)", "Ambient pressure (kPa)"], "f_cyRec": ["استرداد ضغط المدخل (—)", "Inlet pressure recovery (—)"], "f_cyCPR": ["نسبة ضغط الضاغط الكلية (—)", "Overall compressor pressure ratio (—)"], "f_cyEtaC": ["كفاءة الضاغط الأيزنتروبية (—)", "Compressor isentropic efficiency (—)"], "f_cyTIT": ["حرارة دخول التوربين TIT (K)", "Turbine inlet temperature (TIT) (K)"], "f_cyEtaB": ["كفاءة المحرقة (—)", "Burner efficiency (—)"], "f_cyLHV": ["القيمة الحرارية الدنيا للوقود (MJ/kg)", "Fuel lower heating value (MJ/kg)"], "f_cyEtaT": ["كفاءة التوربين الأيزنتروبية (—)", "Turbine isentropic efficiency (—)"], "f_cyBPR": ["نسبة التجاوز BPR (0=توربوجيت) (—)", "Bypass ratio BPR (0 = turbojet) (—)"], "f_cyFPR": ["نسبة ضغط المروحة (—)", "Fan pressure ratio (—)"], "f_cyEtaF": ["كفاءة المروحة الأيزنتروبية (—)", "Fan isentropic efficiency (—)"], "f_cyEtaN": ["كفاءة الفوهة (على السرعة²) (—)", "Nozzle efficiency (on velocity²) (—)"], "f_cyMdot": ["تدفق كتلة القلب (kg/s)", "Core mass flow (kg/s)"], "f_stU": ["سرعة الشفرة U (m/s)", "Blade speed U (m/s)"], "f_stCa": ["السرعة المحورية Ca (m/s)", "Axial velocity Ca (m/s)"], "f_stA1": ["زاوية الدخول المطلقة α₁ (من المحور) (°)", "Inlet absolute angle α₁ (from axial) (°)"], "f_stB2": ["زاوية الخروج النسبية β₂ (من المحور) (°)", "Outlet relative angle β₂ (from axial) (°)"], "f_stSigma": ["الصلابة σ (وتر/خطوة) (—)", "Solidity σ (chord/pitch) (—)"], "f_stEtaP": ["الكفاءة البوليتروبية (—)", "Polytropic efficiency (—)"], "f_stT01": ["حرارة الدخول الكلية T₀₁ (K)", "Inlet total temperature T₀₁ (K)"], "f_ceD": ["قطر الدفّاعة (m)", "Impeller diameter (m)"], "f_ceN": ["سرعة الدوران (rpm)", "Rotational speed (rpm)"], "f_ceZ": ["عدد الشفرات (—)", "Blade count (—)"], "f_ceBs": ["الانحناء الخلفي (من القطري) (°)", "Backsweep (from radial) (°)"], "f_cePhi": ["معامل التدفق φ=Cr₂/U₂ (—)", "Flow coefficient φ = Cr₂/U₂ (—)"], "f_ceEta": ["كفاءة الضاغط الأيزنتروبية (—)", "Compressor isentropic efficiency (—)"], "f_ceT01": ["حرارة الدخول الكلية (K)", "Inlet total temperature (K)"], "f_ceP01": ["ضغط الدخول الكلي (kPa)", "Inlet total pressure (kPa)"], "f_ceCpD": ["معامل استرداد الناشر Cp (—)", "Diffuser recovery coefficient Cp (—)"], "f_prD": ["قطر المروحة (m)", "Propeller diameter (m)"], "f_prThrust": ["الدفع المطلوب (وضع الدفع) (N)", "Required thrust (thrust mode) (N)"], "f_prPower": ["قدرة العمود (وضع القدرة = مثالية متاحة) (kW)", "Shaft power (power mode = ideal available) (kW)"], "f_prV0": ["سرعة الطيران (m/s)", "Flight speed (m/s)"], "f_prRho": ["كثافة الهواء (kg/m³)", "Air density (kg/m³)"], "f_prN": ["سرعة الدوران n (rev/s)", "Rotational speed n (rev/s)"], "f_prA": ["سرعة الصوت (m/s)", "Speed of sound (m/s)"], "f_coX": ["ذرات الكربون x (—)", "Carbon atoms x (—)"], "f_coY": ["ذرات الهيدروجين y (—)", "Hydrogen atoms y (—)"], "f_coZ": ["ذرات الأكسجين z (—)", "Oxygen atoms z (—)"], "f_coAFR": ["نسبة هواء/وقود فعلية (kg/kg)", "Actual air-fuel ratio (kg/kg)"], "f_coTreact": ["حرارة المتفاعلات (هواء مضغوط) (K)", "Reactant temperature (compressed air) (K)"], "f_coCpP": ["cp النواتج (ثابت، تقريب) (J/(kg·K))", "Product cp (constant, approximation) (J/(kg·K))"], "f_coEta": ["كفاءة الاحتراق (—)", "Combustion efficiency (—)"], "f_coLHV": ["القيمة الحرارية الدنيا (MJ/kg)", "Lower heating value (MJ/kg)"], "f_nzPt": ["الضغط الكلي عند الدخول (kPa)", "Inlet total pressure (kPa)"], "f_nzTt": ["الحرارة الكلية عند الدخول (K)", "Inlet total temperature (K)"], "f_nzPb": ["الضغط الخلفي (kPa)", "Back pressure (kPa)"], "f_nzAt": ["مساحة الحلق At (m²)", "Throat area At (m²)"], "f_nzRatio": ["نسبة المساحة Ae/At (—)", "Area ratio Ae/At (—)"], "f_nzGamma": ["نسبة الحرارة النوعية γ (—)", "Specific-heat ratio γ (—)"], "f_nzR": ["ثابت الغاز R (J/(kg·K))", "Gas constant R (J/(kg·K))"], "f_rkH1": ["h₁ دخول التوربين (جداول بخار) (kJ/kg)", "h₁ turbine inlet (steam tables) (kJ/kg)"], "f_rkS1": ["s₁ دخول التوربين (kJ/(kg·K))", "s₁ turbine inlet (kJ/(kg·K))"], "f_rkH2s": ["h₂s خروج أيزنتروبي (HP عند إعادة التسخين) (kJ/kg)", "h₂s isentropic exit (HP with reheat) (kJ/kg)"], "f_rkS2": ["s₂ خروج فعلي (HP عند إعادة التسخين) (kJ/(kg·K))", "s₂ actual exit (HP with reheat) (kJ/(kg·K))"], "f_rkEtaT": ["كفاءة التوربين الأيزنتروبية (—)", "Turbine isentropic efficiency (—)"], "f_rkH3": ["h₃ سائل المكثف (kJ/kg)", "h₃ condenser liquid (kJ/kg)"], "f_rkV3": ["v₃ حجم نوعي للسائل (m³/kg)", "v₃ liquid specific volume (m³/kg)"], "f_rkPb": ["ضغط الغلاية (MPa)", "Boiler pressure (MPa)"], "f_rkPc": ["ضغط المكثف (kPa)", "Condenser pressure (kPa)"], "f_rkEtaP": ["كفاءة المضخة (—)", "Pump efficiency (—)"], "f_rkPower": ["قدرة المحطة المستهدفة (MW)", "Target plant power (MW)"], "f_rkHb": ["h إعادة التسخين/دخول LP (إن فُعّلت) (kJ/kg)", "h reheat / LP inlet (if enabled) (kJ/kg)"], "f_rkHcs": ["h خروج LP الأيزنتروبي (إن فُعّلت) (kJ/kg)", "h LP isentropic exit (if enabled) (kJ/kg)"], "f_cvFlowOp": ["تدفق مصحح لنقطة التشغيل (kg/s)", "Operating-point corrected flow (kg/s)"], "f_cvPrOp": ["نسبة ضغط نقطة التشغيل (—)", "Operating-point pressure ratio (—)"], "o_oCyV0": ["سرعة الطيران V₀", "Flight velocity V₀"], "o_oCyTt2": ["حرارة كلية بعد المدخل Tt₂", "Total temp after inlet Tt₂"], "o_oCyPt2": ["ضغط كلي بعد المدخل Pt₂", "Total pressure after inlet Pt₂"], "o_oCyT3": ["حرارة خروج الضاغط T₃", "Compressor exit temperature T₃"], "o_oCyPt3": ["ضغط خروج الضاغط Pt₃", "Compressor exit pressure Pt₃"], "o_oCyF": ["نسبة وقود/هواء f", "Fuel-air ratio f"], "o_oCyTf": ["حرارة خروج المروحة", "Fan exit total temperature"], "o_oCyT5": ["حرارة خروج التوربين T₅", "Turbine exit total temperature T₅"], "o_oCyPt5": ["ضغط خروج التوربين Pt₅", "Turbine exit total pressure Pt₅"], "o_oCyVe": ["سرعة نفث القلب", "Core jet velocity"], "o_oCyVf": ["سرعة نفث المروحة", "Fan jet velocity"], "o_oCyChoke": ["حالة الخنق (قلب/مروحة)", "Choking (core/fan)"], "o_oCySpec": ["الدفع النوعي (لكل تدفق كلي)", "Specific thrust (per total flow)"], "o_oCyThrust": ["الدفع الكلي", "Total thrust"], "o_oCyTsfc": ["TSFC", "TSFC"], "o_oCyEtaTh": ["الكفاءة الحرارية", "Thermal efficiency"], "o_oCyEtaP": ["الكفاءة الدفعية", "Propulsive efficiency"], "o_oCyEtaO": ["الكفاءة الكلية", "Overall efficiency"], "o_oStCth1": ["Cθ₁", "Cθ₁"], "o_oStCth2": ["Cθ₂", "Cθ₂"], "o_oStBeta1": ["β₁ النسبية", "β₁ relative"], "o_oStAlpha2": ["α₂ المطلقة", "α₂ absolute"], "o_oStW1": ["W₁ النسبية", "W₁ relative"], "o_oStW2": ["W₂ النسبية", "W₂ relative"], "o_oStWork": ["شغل أويلر النوعي", "Euler specific work"], "o_oStDT": ["ΔT₀", "ΔT₀"], "o_oStPR": ["نسبة ضغط/تمدد المرحلة", "Stage pressure/expansion ratio"], "o_oStReact": ["درجة رد الفعل", "Degree of reaction"], "o_oStDH": ["عدد De Haller ‏W₂/W₁", "De Haller number W₂/W₁"], "o_oStDF": ["معامل انتشار Lieblein", "Lieblein diffusion factor"], "o_oCeU2": ["سرعة الطرف U₂", "Tip speed U₂"], "o_oCeMu": ["عامل انزلاق Stodola μ", "Stodola slip factor μ"], "o_oCeCr2": ["Cr₂ الشعاعية", "Radial velocity Cr₂"], "o_oCeCth2": ["Cθ₂", "Cθ₂"], "o_oCeWork": ["شغل الإدخال النوعي", "Specific work input"], "o_oCeT02": ["حرارة الخروج الكلية T₀₂", "Exit total temperature T₀₂"], "o_oCePR": ["نسبة ضغط الضاغط (كلية)", "Compressor pressure ratio (total)"], "o_oCeP2": ["ضغط ساكن عند خروج الدفّاعة", "Impeller-exit static pressure"], "o_oCeP3": ["ضغط ساكن بعد الناشر (مبسّط)", "Static pressure after diffuser (simplified)"], "o_oCePRd": ["نسبة ضغط ساكن بعد الناشر إلى Pt₁", "Static pressure after diffuser / Pt₁"], "o_oPrArea": ["مساحة القرص", "Disk area"], "o_oPrVi": ["السرعة المستحثة vi", "Induced velocity vi"], "o_oPrThrust": ["الدفع", "Thrust"], "o_oPrPideal": ["القدرة المثالية", "Ideal power"], "o_oPrEtaI": ["الكفاءة المثالية V₀/(V₀+vi)", "Ideal efficiency V₀/(V₀+vi)"], "o_oPrEtaP": ["كفاءة الدفع TV₀/P", "Propulsive efficiency TV₀/P"], "o_oPrFM": ["معامل الجودة عند الحالة المدخلة Pideal/Pshaft", "Figure of merit at entered condition Pideal/Pshaft"], "o_oPrFMh": ["FM تحويم T^1.5/(√(2ρA)·P) موسوم", "Hover FM T^1.5/(√(2ρA)·P) (labelled)"], "o_oPrJ": ["نسبة التقدم J", "Advance ratio J"], "o_oPrTipM": ["ماخ الطرف الحلزوني", "Helical tip Mach"], "o_oCoO2": ["O₂ قياسي لكل مول وقود", "Stoichiometric O₂ per mol fuel"], "o_oCoMfuel": ["الكتلة المولية للوقود", "Fuel molar mass"], "o_oCoAFRst": ["AFR قياسية", "Stoichiometric AFR"], "o_oCoPhi": ["نسبة التكافؤ φ", "Equivalence ratio φ"], "o_oCoTad": ["حرارة لهب تقريبية (cp ثابت، بلا تفكك)", "Approx. flame temperature (const cp, no dissociation)"], "o_oCoCO2": ["CO₂ لكل كغ وقود", "CO₂ per kg fuel"], "o_oCoProd": ["نواتج لكل مول وقود CO₂/H₂O/O₂/N₂", "Products per mol fuel CO₂/H₂O/O₂/N₂"], "o_oNzNPR": ["نسبة ضغط الفوهة Pt/Pb", "Nozzle pressure ratio Pt/Pb"], "o_oNzCrit": ["نسبة الضغط الحرجة للخنق", "Critical pressure ratio for choking"], "o_oNzChoked": ["مخنوقة؟", "Choked?"], "o_oNzMePb": ["ماخ خروج أيزنتروبي إلى Pb", "Isentropic exit Mach to Pb"], "o_oNzMsub": ["فرع دون صوتي لـ Ae/At", "Subsonic branch for Ae/At"], "o_oNzMsup": ["فرع فوق صوتي لـ Ae/At", "Supersonic branch for Ae/At"], "o_oNzMsel": ["ماخ الفرع المختار", "Selected-branch Mach"], "o_oNzPe": ["ضغط خروج الفرع المختار", "Selected-branch exit pressure"], "o_oNzVe": ["سرعة خروج الفرع المختار", "Selected-branch exit velocity"], "o_oNzMdot": ["تدفق الكتلة", "Mass flow"], "o_oNzCf": ["معامل الدفع Cf", "Thrust coefficient Cf"], "o_oRkH2": ["h خروج التوربين الفعلي (LP عند إعادة التسخين)", "Actual turbine-exit h (LP with reheat)"], "o_oRkWt": ["شغل التوربين النوعي", "Specific turbine work"], "o_oRkWp": ["شغل المضخة النوعي", "Specific pump work"], "o_oRkH4": ["h₄ بعد المضخة", "h₄ after pump"], "o_oRkQin": ["حرارة مدخلة نوعية", "Specific heat input"], "o_oRkQout": ["حرارة مرفوضة نوعية", "Specific heat rejected"], "o_oRkWnet": ["شغل صافٍ نوعي", "Specific net work"], "o_oRkEta": ["كفاءة الدورة", "Cycle efficiency"], "o_oRkSSC": ["استهلاك بخار نوعي", "Specific steam consumption"], "o_oRkMdot": ["تدفق بخار للقدرة المستهدفة", "Steam flow for target power"], "o_oRkQcond": ["واجب المكثف", "Condenser duty"], "o_oCvN": ["عدد النقاط", "Points"], "o_oCvA": ["معامل a (تربيعي)", "Coefficient a (quadratic)"], "o_oCvB": ["معامل b (خطي)", "Coefficient b (linear)"], "o_oCvC": ["معامل c (ثابت)", "Coefficient c (constant)"], "o_oCvR2": ["R²", "R²"], "o_oCvFitOp": ["PR ملائمة عند تدفق التشغيل", "Fitted PR at operating flow"], "o_oCvMargin": ["هامش surge تقريبي (ضغط)", "Approx. surge margin (pressure)"], "o_oCvSource": ["مصدر البيانات", "Data source"], "kpi_kSpec": ["الدفع النوعي N/(kg/s)", "Specific thrust N/(kg/s)"], "kpi_kThrust": ["الدفع kN", "Thrust kN"], "kpi_kTsfc": ["TSFC mg/(N·s)", "TSFC mg/(N·s)"], "kpi_kEtaO": ["كفاءة كلية %", "Overall eff. %"], "kpi_kF": ["نسبة وقود/هواء", "Fuel-air ratio"], "kpi_kVe": ["نفث القلب m/s", "Core jet m/s"], "kpi_kStagePR": ["نسبة ضغط/تمدد المرحلة", "Stage PR/expansion"], "kpi_kReact": ["رد الفعل", "Reaction"], "kpi_kDH": ["De Haller", "De Haller"], "kpi_kCentPR": ["نسبة ضغط طرد مركزي", "Centrifugal PR"], "kpi_kPropEta": ["كفاءة قرص مثالية", "Ideal disk eff."], "kpi_kAFRst": ["AFR قياسية", "Stoich. AFR"], "kpi_kPhi": ["φ تكافؤ", "Equivalence φ"], "kpi_kTad": ["حرارة لهب تقريبية K", "Approx. flame T K"], "kpi_kNzM": ["ماخ فوهة مختار", "Nozzle Mach (sel.)"], "kpi_kCf": ["معامل دفع Cf", "Thrust coeff. Cf"], "kpi_kRkEta": ["كفاءة رانكين %", "Rankine eff. %"], "kpi_kSurge": ["هامش surge تقريبي %", "Approx. surge margin %"]};
+const FIELD_META={"cycle": [{"id": "cyMach", "ar": "عدد ماخ الطيران", "en": "Flight Mach", "unit": "—", "min": 0, "max": 3}, {"id": "cyTamb", "ar": "حرارة الجو المحيط", "en": "Ambient temperature", "unit": "K", "min": 150, "max": 330}, {"id": "cyPamb", "ar": "ضغط الجو المحيط", "en": "Ambient pressure", "unit": "kPa", "min": 1, "max": 120}, {"id": "cyRec", "ar": "استرداد ضغط المدخل", "en": "Inlet pressure recovery", "unit": "—", "min": 0.5, "max": 1}, {"id": "cyCPR", "ar": "نسبة ضغط الضاغط الكلية", "en": "Overall compressor pressure ratio", "unit": "—", "min": 1, "max": 60}, {"id": "cyEtaC", "ar": "كفاءة الضاغط الأيزنتروبية", "en": "Compressor isentropic efficiency", "unit": "—", "min": 0.3, "max": 1}, {"id": "cyTIT", "ar": "حرارة دخول التوربين TIT", "en": "Turbine inlet temperature (TIT)", "unit": "K", "min": 600, "max": 2200}, {"id": "cyEtaB", "ar": "كفاءة المحرقة", "en": "Burner efficiency", "unit": "—", "min": 0.5, "max": 1}, {"id": "cyLHV", "ar": "القيمة الحرارية الدنيا للوقود", "en": "Fuel lower heating value", "unit": "MJ/kg", "min": 10, "max": 60}, {"id": "cyEtaT", "ar": "كفاءة التوربين الأيزنتروبية", "en": "Turbine isentropic efficiency", "unit": "—", "min": 0.3, "max": 1}, {"id": "cyBPR", "ar": "نسبة التجاوز BPR (0=توربوجيت)", "en": "Bypass ratio BPR (0 = turbojet)", "unit": "—", "min": 0, "max": 20}, {"id": "cyFPR", "ar": "نسبة ضغط المروحة", "en": "Fan pressure ratio", "unit": "—", "min": 1, "max": 3}, {"id": "cyEtaF", "ar": "كفاءة المروحة الأيزنتروبية", "en": "Fan isentropic efficiency", "unit": "—", "min": 0.3, "max": 1}, {"id": "cyEtaN", "ar": "كفاءة الفوهة (على السرعة²)", "en": "Nozzle efficiency (on velocity²)", "unit": "—", "min": 0.3, "max": 1}, {"id": "cyMdot", "ar": "تدفق كتلة القلب", "en": "Core mass flow", "unit": "kg/s", "min": 0.01, "max": 1000}], "stage": [{"id": "stU", "ar": "سرعة الشفرة U", "en": "Blade speed U", "unit": "m/s", "min": 1, "max": 1200}, {"id": "stCa", "ar": "السرعة المحورية Ca", "en": "Axial velocity Ca", "unit": "m/s", "min": 1, "max": 600}, {"id": "stA1", "ar": "زاوية الدخول المطلقة α₁ (من المحور)", "en": "Inlet absolute angle α₁ (from axial)", "unit": "°", "min": -80, "max": 80}, {"id": "stB2", "ar": "زاوية الخروج النسبية β₂ (من المحور)", "en": "Outlet relative angle β₂ (from axial)", "unit": "°", "min": -80, "max": 80}, {"id": "stSigma", "ar": "الصلابة σ (وتر/خطوة)", "en": "Solidity σ (chord/pitch)", "unit": "—", "min": 0.1, "max": 5}, {"id": "stEtaP", "ar": "الكفاءة البوليتروبية", "en": "Polytropic efficiency", "unit": "—", "min": 0.3, "max": 1}, {"id": "stT01", "ar": "حرارة الدخول الكلية T₀₁", "en": "Inlet total temperature T₀₁", "unit": "K", "min": 100, "max": 2000}], "cent": [{"id": "ceD", "ar": "قطر الدفّاعة", "en": "Impeller diameter", "unit": "m", "min": 0.01, "max": 5}, {"id": "ceN", "ar": "سرعة الدوران", "en": "Rotational speed", "unit": "rpm", "min": 10, "max": 300000}, {"id": "ceZ", "ar": "عدد الشفرات", "en": "Blade count", "unit": "—", "min": 3, "max": 60}, {"id": "ceBs", "ar": "الانحناء الخلفي (من القطري)", "en": "Backsweep (from radial)", "unit": "°", "min": 0, "max": 80}, {"id": "cePhi", "ar": "معامل التدفق φ=Cr₂/U₂", "en": "Flow coefficient φ = Cr₂/U₂", "unit": "—", "min": 0.01, "max": 1}, {"id": "ceEta", "ar": "كفاءة الضاغط الأيزنتروبية", "en": "Compressor isentropic efficiency", "unit": "—", "min": 0.3, "max": 1}, {"id": "ceT01", "ar": "حرارة الدخول الكلية", "en": "Inlet total temperature", "unit": "K", "min": 100, "max": 800}, {"id": "ceP01", "ar": "ضغط الدخول الكلي", "en": "Inlet total pressure", "unit": "kPa", "min": 1, "max": 2000}, {"id": "ceCpD", "ar": "معامل استرداد الناشر Cp", "en": "Diffuser recovery coefficient Cp", "unit": "—", "min": 0, "max": 1}], "prop": [{"id": "prD", "ar": "قطر المروحة", "en": "Propeller diameter", "unit": "m", "min": 0.05, "max": 30}, {"id": "prThrust", "ar": "الدفع المطلوب (وضع الدفع)", "en": "Required thrust (thrust mode)", "unit": "N", "min": 0, "max": 10000000.0}, {"id": "prPower", "ar": "قدرة العمود (وضع القدرة = مثالية متاحة)", "en": "Shaft power (power mode = ideal available)", "unit": "kW", "min": 0.001, "max": 1000000.0}, {"id": "prV0", "ar": "سرعة الطيران", "en": "Flight speed", "unit": "m/s", "min": 0, "max": 350}, {"id": "prRho", "ar": "كثافة الهواء", "en": "Air density", "unit": "kg/m³", "min": 0.01, "max": 2}, {"id": "prN", "ar": "سرعة الدوران n", "en": "Rotational speed n", "unit": "rev/s", "min": 0.01, "max": 500}, {"id": "prA", "ar": "سرعة الصوت", "en": "Speed of sound", "unit": "m/s", "min": 50, "max": 600}], "comb": [{"id": "coX", "ar": "ذرات الكربون x", "en": "Carbon atoms x", "unit": "—", "min": 0, "max": 60}, {"id": "coY", "ar": "ذرات الهيدروجين y", "en": "Hydrogen atoms y", "unit": "—", "min": 0, "max": 120}, {"id": "coZ", "ar": "ذرات الأكسجين z", "en": "Oxygen atoms z", "unit": "—", "min": 0, "max": 60}, {"id": "coAFR", "ar": "نسبة هواء/وقود فعلية", "en": "Actual air-fuel ratio", "unit": "kg/kg", "min": 1, "max": 500}, {"id": "coTreact", "ar": "حرارة المتفاعلات (هواء مضغوط)", "en": "Reactant temperature (compressed air)", "unit": "K", "min": 200, "max": 1500}, {"id": "coCpP", "ar": "cp النواتج (ثابت، تقريب)", "en": "Product cp (constant, approximation)", "unit": "J/(kg·K)", "min": 500, "max": 3000}, {"id": "coEta", "ar": "كفاءة الاحتراق", "en": "Combustion efficiency", "unit": "—", "min": 0.1, "max": 1}, {"id": "coLHV", "ar": "القيمة الحرارية الدنيا", "en": "Lower heating value", "unit": "MJ/kg", "min": 1, "max": 130}], "nozzle": [{"id": "nzPt", "ar": "الضغط الكلي عند الدخول", "en": "Inlet total pressure", "unit": "kPa", "min": 1, "max": 100000}, {"id": "nzTt", "ar": "الحرارة الكلية عند الدخول", "en": "Inlet total temperature", "unit": "K", "min": 50, "max": 4000}, {"id": "nzPb", "ar": "الضغط الخلفي", "en": "Back pressure", "unit": "kPa", "min": 0.01, "max": 100000}, {"id": "nzAt", "ar": "مساحة الحلق At", "en": "Throat area At", "unit": "m²", "min": 1e-06, "max": 10}, {"id": "nzRatio", "ar": "نسبة المساحة Ae/At", "en": "Area ratio Ae/At", "unit": "—", "min": 1, "max": 100}, {"id": "nzGamma", "ar": "نسبة الحرارة النوعية γ", "en": "Specific-heat ratio γ", "unit": "—", "min": 1.05, "max": 1.67}, {"id": "nzR", "ar": "ثابت الغاز R", "en": "Gas constant R", "unit": "J/(kg·K)", "min": 50, "max": 2000}], "rankine": [{"id": "rkH1", "ar": "h₁ دخول التوربين (جداول بخار)", "en": "h₁ turbine inlet (steam tables)", "unit": "kJ/kg", "min": 0, "max": 6000}, {"id": "rkS1", "ar": "s₁ دخول التوربين", "en": "s₁ turbine inlet", "unit": "kJ/(kg·K)", "min": 0, "max": 15}, {"id": "rkH2s", "ar": "h₂s خروج أيزنتروبي (HP عند إعادة التسخين)", "en": "h₂s isentropic exit (HP with reheat)", "unit": "kJ/kg", "min": 0, "max": 6000}, {"id": "rkS2", "ar": "s₂ خروج فعلي (HP عند إعادة التسخين)", "en": "s₂ actual exit (HP with reheat)", "unit": "kJ/(kg·K)", "min": 0, "max": 15}, {"id": "rkEtaT", "ar": "كفاءة التوربين الأيزنتروبية", "en": "Turbine isentropic efficiency", "unit": "—", "min": 0.1, "max": 1}, {"id": "rkH3", "ar": "h₃ سائل المكثف", "en": "h₃ condenser liquid", "unit": "kJ/kg", "min": 0, "max": 6000}, {"id": "rkV3", "ar": "v₃ حجم نوعي للسائل", "en": "v₃ liquid specific volume", "unit": "m³/kg", "min": 0.0001, "max": 0.1}, {"id": "rkPb", "ar": "ضغط الغلاية", "en": "Boiler pressure", "unit": "MPa", "min": 0.01, "max": 40}, {"id": "rkPc", "ar": "ضغط المكثف", "en": "Condenser pressure", "unit": "kPa", "min": 0.1, "max": 500}, {"id": "rkEtaP", "ar": "كفاءة المضخة", "en": "Pump efficiency", "unit": "—", "min": 0.1, "max": 1}, {"id": "rkPower", "ar": "قدرة المحطة المستهدفة", "en": "Target plant power", "unit": "MW", "min": 0.001, "max": 10000}, {"id": "rkHb", "ar": "h إعادة التسخين/دخول LP (إن فُعّلت)", "en": "h reheat / LP inlet (if enabled)", "unit": "kJ/kg", "min": 0, "max": 6000}, {"id": "rkHcs", "ar": "h خروج LP الأيزنتروبي (إن فُعّلت)", "en": "h LP isentropic exit (if enabled)", "unit": "kJ/kg", "min": 0, "max": 6000}], "csv": [{"id": "cvFlowOp", "ar": "تدفق مصحح لنقطة التشغيل", "en": "Operating-point corrected flow", "unit": "kg/s", "min": 0.001, "max": 1000000.0}, {"id": "cvPrOp", "ar": "نسبة ضغط نقطة التشغيل", "en": "Operating-point pressure ratio", "unit": "—", "min": 0.01, "max": 1000}]};
+const OUT_META={"cycle": [{"id": "oCyV0", "ar": "سرعة الطيران V₀", "en": "Flight velocity V₀", "unit": "m/s", "dec": 2}, {"id": "oCyTt2", "ar": "حرارة كلية بعد المدخل Tt₂", "en": "Total temp after inlet Tt₂", "unit": "K", "dec": 2}, {"id": "oCyPt2", "ar": "ضغط كلي بعد المدخل Pt₂", "en": "Total pressure after inlet Pt₂", "unit": "kPa", "dec": 2}, {"id": "oCyT3", "ar": "حرارة خروج الضاغط T₃", "en": "Compressor exit temperature T₃", "unit": "K", "dec": 2}, {"id": "oCyPt3", "ar": "ضغط خروج الضاغط Pt₃", "en": "Compressor exit pressure Pt₃", "unit": "kPa", "dec": 1}, {"id": "oCyF", "ar": "نسبة وقود/هواء f", "en": "Fuel-air ratio f", "unit": "kg/kg", "dec": 5}, {"id": "oCyTf", "ar": "حرارة خروج المروحة", "en": "Fan exit total temperature", "unit": "K", "dec": 2}, {"id": "oCyT5", "ar": "حرارة خروج التوربين T₅", "en": "Turbine exit total temperature T₅", "unit": "K", "dec": 2}, {"id": "oCyPt5", "ar": "ضغط خروج التوربين Pt₅", "en": "Turbine exit total pressure Pt₅", "unit": "kPa", "dec": 2}, {"id": "oCyVe", "ar": "سرعة نفث القلب", "en": "Core jet velocity", "unit": "m/s", "dec": 2}, {"id": "oCyVf", "ar": "سرعة نفث المروحة", "en": "Fan jet velocity", "unit": "m/s", "dec": 2}, {"id": "oCyChoke", "ar": "حالة الخنق (قلب/مروحة)", "en": "Choking (core/fan)", "unit": "—", "dec": null}, {"id": "oCySpec", "ar": "الدفع النوعي (لكل تدفق كلي)", "en": "Specific thrust (per total flow)", "unit": "N/(kg/s)", "dec": 2}, {"id": "oCyThrust", "ar": "الدفع الكلي", "en": "Total thrust", "unit": "kN", "dec": 3}, {"id": "oCyTsfc", "ar": "TSFC", "en": "TSFC", "unit": "mg/(N·s)", "dec": 3}, {"id": "oCyEtaTh", "ar": "الكفاءة الحرارية", "en": "Thermal efficiency", "unit": "%", "dec": 2}, {"id": "oCyEtaP", "ar": "الكفاءة الدفعية", "en": "Propulsive efficiency", "unit": "%", "dec": 2}, {"id": "oCyEtaO", "ar": "الكفاءة الكلية", "en": "Overall efficiency", "unit": "%", "dec": 2}], "stage": [{"id": "oStCth1", "ar": "Cθ₁", "en": "Cθ₁", "unit": "m/s", "dec": 2}, {"id": "oStCth2", "ar": "Cθ₂", "en": "Cθ₂", "unit": "m/s", "dec": 2}, {"id": "oStBeta1", "ar": "β₁ النسبية", "en": "β₁ relative", "unit": "°", "dec": 2}, {"id": "oStAlpha2", "ar": "α₂ المطلقة", "en": "α₂ absolute", "unit": "°", "dec": 2}, {"id": "oStW1", "ar": "W₁ النسبية", "en": "W₁ relative", "unit": "m/s", "dec": 2}, {"id": "oStW2", "ar": "W₂ النسبية", "en": "W₂ relative", "unit": "m/s", "dec": 2}, {"id": "oStWork", "ar": "شغل أويلر النوعي", "en": "Euler specific work", "unit": "kJ/kg", "dec": 3}, {"id": "oStDT", "ar": "ΔT₀", "en": "ΔT₀", "unit": "K", "dec": 2}, {"id": "oStPR", "ar": "نسبة ضغط/تمدد المرحلة", "en": "Stage pressure/expansion ratio", "unit": "—", "dec": 4}, {"id": "oStReact", "ar": "درجة رد الفعل", "en": "Degree of reaction", "unit": "—", "dec": 4}, {"id": "oStDH", "ar": "عدد De Haller ‏W₂/W₁", "en": "De Haller number W₂/W₁", "unit": "—", "dec": 4}, {"id": "oStDF", "ar": "معامل انتشار Lieblein", "en": "Lieblein diffusion factor", "unit": "—", "dec": 4}], "cent": [{"id": "oCeU2", "ar": "سرعة الطرف U₂", "en": "Tip speed U₂", "unit": "m/s", "dec": 2}, {"id": "oCeMu", "ar": "عامل انزلاق Stodola μ", "en": "Stodola slip factor μ", "unit": "—", "dec": 4}, {"id": "oCeCr2", "ar": "Cr₂ الشعاعية", "en": "Radial velocity Cr₂", "unit": "m/s", "dec": 2}, {"id": "oCeCth2", "ar": "Cθ₂", "en": "Cθ₂", "unit": "m/s", "dec": 2}, {"id": "oCeWork", "ar": "شغل الإدخال النوعي", "en": "Specific work input", "unit": "kJ/kg", "dec": 2}, {"id": "oCeT02", "ar": "حرارة الخروج الكلية T₀₂", "en": "Exit total temperature T₀₂", "unit": "K", "dec": 2}, {"id": "oCePR", "ar": "نسبة ضغط الضاغط (كلية)", "en": "Compressor pressure ratio (total)", "unit": "—", "dec": 4}, {"id": "oCeP2", "ar": "ضغط ساكن عند خروج الدفّاعة", "en": "Impeller-exit static pressure", "unit": "kPa", "dec": 1}, {"id": "oCeP3", "ar": "ضغط ساكن بعد الناشر (مبسّط)", "en": "Static pressure after diffuser (simplified)", "unit": "kPa", "dec": 1}, {"id": "oCePRd", "ar": "نسبة ضغط ساكن بعد الناشر إلى Pt₁", "en": "Static pressure after diffuser / Pt₁", "unit": "—", "dec": 4}], "prop": [{"id": "oPrArea", "ar": "مساحة القرص", "en": "Disk area", "unit": "m²", "dec": 4}, {"id": "oPrVi", "ar": "السرعة المستحثة vi", "en": "Induced velocity vi", "unit": "m/s", "dec": 3}, {"id": "oPrThrust", "ar": "الدفع", "en": "Thrust", "unit": "N", "dec": 1}, {"id": "oPrPideal", "ar": "القدرة المثالية", "en": "Ideal power", "unit": "kW", "dec": 2}, {"id": "oPrEtaI", "ar": "الكفاءة المثالية V₀/(V₀+vi)", "en": "Ideal efficiency V₀/(V₀+vi)", "unit": "—", "dec": 4}, {"id": "oPrEtaP", "ar": "كفاءة الدفع TV₀/P", "en": "Propulsive efficiency TV₀/P", "unit": "—", "dec": 4}, {"id": "oPrFM", "ar": "معامل الجودة عند الحالة المدخلة Pideal/Pshaft", "en": "Figure of merit at entered condition Pideal/Pshaft", "unit": "—", "dec": 4}, {"id": "oPrFMh", "ar": "FM تحويم T^1.5/(√(2ρA)·P) موسوم", "en": "Hover FM T^1.5/(√(2ρA)·P) (labelled)", "unit": "—", "dec": 4}, {"id": "oPrJ", "ar": "نسبة التقدم J", "en": "Advance ratio J", "unit": "—", "dec": 4}, {"id": "oPrTipM", "ar": "ماخ الطرف الحلزوني", "en": "Helical tip Mach", "unit": "—", "dec": 4}], "comb": [{"id": "oCoO2", "ar": "O₂ قياسي لكل مول وقود", "en": "Stoichiometric O₂ per mol fuel", "unit": "mol/mol", "dec": 3}, {"id": "oCoMfuel", "ar": "الكتلة المولية للوقود", "en": "Fuel molar mass", "unit": "g/mol", "dec": 3}, {"id": "oCoAFRst", "ar": "AFR قياسية", "en": "Stoichiometric AFR", "unit": "kg/kg", "dec": 4}, {"id": "oCoPhi", "ar": "نسبة التكافؤ φ", "en": "Equivalence ratio φ", "unit": "—", "dec": 4}, {"id": "oCoTad", "ar": "حرارة لهب تقريبية (cp ثابت، بلا تفكك)", "en": "Approx. flame temperature (const cp, no dissociation)", "unit": "K", "dec": 1}, {"id": "oCoCO2", "ar": "CO₂ لكل كغ وقود", "en": "CO₂ per kg fuel", "unit": "kg/kg", "dec": 4}, {"id": "oCoProd", "ar": "نواتج لكل مول وقود CO₂/H₂O/O₂/N₂", "en": "Products per mol fuel CO₂/H₂O/O₂/N₂", "unit": "mol/mol", "dec": null}], "nozzle": [{"id": "oNzNPR", "ar": "نسبة ضغط الفوهة Pt/Pb", "en": "Nozzle pressure ratio Pt/Pb", "unit": "—", "dec": 4}, {"id": "oNzCrit", "ar": "نسبة الضغط الحرجة للخنق", "en": "Critical pressure ratio for choking", "unit": "—", "dec": 4}, {"id": "oNzChoked", "ar": "مخنوقة؟", "en": "Choked?", "unit": "—", "dec": null}, {"id": "oNzMePb", "ar": "ماخ خروج أيزنتروبي إلى Pb", "en": "Isentropic exit Mach to Pb", "unit": "—", "dec": 4}, {"id": "oNzMsub", "ar": "فرع دون صوتي لـ Ae/At", "en": "Subsonic branch for Ae/At", "unit": "—", "dec": 4}, {"id": "oNzMsup", "ar": "فرع فوق صوتي لـ Ae/At", "en": "Supersonic branch for Ae/At", "unit": "—", "dec": 4}, {"id": "oNzMsel", "ar": "ماخ الفرع المختار", "en": "Selected-branch Mach", "unit": "—", "dec": 4}, {"id": "oNzPe", "ar": "ضغط خروج الفرع المختار", "en": "Selected-branch exit pressure", "unit": "kPa", "dec": 2}, {"id": "oNzVe", "ar": "سرعة خروج الفرع المختار", "en": "Selected-branch exit velocity", "unit": "m/s", "dec": 2}, {"id": "oNzMdot", "ar": "تدفق الكتلة", "en": "Mass flow", "unit": "kg/s", "dec": 4}, {"id": "oNzCf", "ar": "معامل الدفع Cf", "en": "Thrust coefficient Cf", "unit": "—", "dec": 4}], "rankine": [{"id": "oRkH2", "ar": "h خروج التوربين الفعلي (LP عند إعادة التسخين)", "en": "Actual turbine-exit h (LP with reheat)", "unit": "kJ/kg", "dec": 2}, {"id": "oRkWt", "ar": "شغل التوربين النوعي", "en": "Specific turbine work", "unit": "kJ/kg", "dec": 2}, {"id": "oRkWp", "ar": "شغل المضخة النوعي", "en": "Specific pump work", "unit": "kJ/kg", "dec": 3}, {"id": "oRkH4", "ar": "h₄ بعد المضخة", "en": "h₄ after pump", "unit": "kJ/kg", "dec": 2}, {"id": "oRkQin", "ar": "حرارة مدخلة نوعية", "en": "Specific heat input", "unit": "kJ/kg", "dec": 2}, {"id": "oRkQout", "ar": "حرارة مرفوضة نوعية", "en": "Specific heat rejected", "unit": "kJ/kg", "dec": 2}, {"id": "oRkWnet", "ar": "شغل صافٍ نوعي", "en": "Specific net work", "unit": "kJ/kg", "dec": 2}, {"id": "oRkEta", "ar": "كفاءة الدورة", "en": "Cycle efficiency", "unit": "%", "dec": 3}, {"id": "oRkSSC", "ar": "استهلاك بخار نوعي", "en": "Specific steam consumption", "unit": "kg/kWh", "dec": 4}, {"id": "oRkMdot", "ar": "تدفق بخار للقدرة المستهدفة", "en": "Steam flow for target power", "unit": "kg/s", "dec": 3}, {"id": "oRkQcond", "ar": "واجب المكثف", "en": "Condenser duty", "unit": "MW", "dec": 2}], "csv": [{"id": "oCvN", "ar": "عدد النقاط", "en": "Points", "unit": "—", "dec": 0}, {"id": "oCvA", "ar": "معامل a (تربيعي)", "en": "Coefficient a (quadratic)", "unit": "PR/(kg/s)²", "dec": 6}, {"id": "oCvB", "ar": "معامل b (خطي)", "en": "Coefficient b (linear)", "unit": "PR/(kg/s)", "dec": 6}, {"id": "oCvC", "ar": "معامل c (ثابت)", "en": "Coefficient c (constant)", "unit": "PR", "dec": 4}, {"id": "oCvR2", "ar": "R²", "en": "R²", "unit": "—", "dec": 6}, {"id": "oCvFitOp", "ar": "PR ملائمة عند تدفق التشغيل", "en": "Fitted PR at operating flow", "unit": "—", "dec": 4}, {"id": "oCvMargin", "ar": "هامش surge تقريبي (ضغط)", "en": "Approx. surge margin (pressure)", "unit": "%", "dec": 2}, {"id": "oCvSource", "ar": "مصدر البيانات", "en": "Data source", "unit": "—", "dec": null}]};
+"use strict";
+/* LAB 52 — Aerospace Propulsion & Turbomachinery. Labelled educational models. */
+const $=id=>document.getElementById(id);
+let LANG="ar";
+const T=(ar,en)=>LANG==="ar"?ar:en;
+const R_GAS=287.05, G_C=1.4, CP_C=G_C*R_GAS/(G_C-1), G_H=1.333, CP_H=G_H*R_GAS/(G_H-1);
+const D2R=Math.PI/180;
+function fmt(v,d){if(v===null||v===undefined||typeof v!=="number"||!Number.isFinite(v))return "—";
+  if(Math.abs(v)!==0&&(Math.abs(v)>=1e12||Math.abs(v)<1e-9))return v.toExponential(3);
+  return v.toLocaleString(LANG==="ar"?"ar-EG":"en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function setText(el,txt){if(el&&el.textContent!==txt)el.textContent=txt;}
+function biErr(ar,en){const e=new Error(ar+" | "+en);e.ar=ar;e.en=en;return e;}
+const events=[];
+function logEvent(ar,en){events.push({time:new Date(),ar,en});if(events.length>60)events.shift();renderLog();}
+function renderLog(){const ul=$("eventLog");if(!ul)return;ul.innerHTML="";
+  events.slice().reverse().forEach(e=>{const li=document.createElement("li");
+    li.textContent=e.time.toLocaleTimeString(LANG==="ar"?"ar-EG":"en-GB")+" — "+T(e.ar,e.en);ul.appendChild(li);});}
+/* ---------- inputs ---------- */
+function readFields(mod,skip){const vals={},errs=[];
+  for(const f of FIELD_META[mod]){if(skip&&skip.indexOf(f.id)>=0)continue;const el=$(f.id);const raw=(el.value||"").trim();
+    if(raw===""||raw.length>32||!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(raw)){errs.push({f,raw,kind:"nan"});continue;}
+    const v=Number(raw);
+    if(!Number.isFinite(v)){errs.push({f,raw,kind:"nan"});continue;}
+    if((f.min!==null&&v<f.min)||(f.max!==null&&v>f.max)){errs.push({f,raw,kind:"range",v});continue;}
+    vals[f.id]=v;}
+  return {vals,errs};}
+function fieldErrText(errs){return errs.map(e=>{
+  const name=T(e.f.ar,e.f.en);
+  if(e.kind==="nan")return T("قيمة غير رقمية في: ","Non-numeric value in: ")+name;
+  return T("خارج المدى المسموح في: ","Out of allowed range in: ")+name+" ("+e.f.min+" … "+e.f.max+" "+e.f.unit+")";}).join("\n");}
+/* ---------- module 1: cycle ---------- */
+function nozzleJet(Tt,PtKpa,PambKpa,gamma,cp,etaN){
+  const crit=Math.pow((gamma+1)/2,gamma/(gamma-1));
+  const npr=PtKpa/PambKpa;let Te,Pe,choked;
+  if(npr>=crit){choked=true;Te=Tt/(1+(gamma-1)/2);Pe=PtKpa/crit;}
+  else{choked=false;Pe=PambKpa;Te=Tt*Math.pow(PambKpa/PtKpa,(gamma-1)/gamma);}
+  const dT=Tt-Te;
+  const Ve=dT>0?Math.sqrt(etaN)*Math.sqrt(2*cp*dT):0;
+  let pressPerKg=0;
+  if(choked&&Ve>0){const rho=Pe*1000/(R_GAS*Te);const aePer=1/(rho*Ve);pressPerKg=(Pe-PambKpa)*1000*aePer;}
+  return {Ve,Te,Pe,choked,pressPerKg,crit};}
+function computeCycle(v){
+  const M=v.cyMach,Ta=v.cyTamb,Pa=v.cyPamb;
+  const V0=M*Math.sqrt(G_C*R_GAS*Ta);
+  const ram=1+(G_C-1)/2*M*M;
+  const Tt2=Ta*ram, Pt2=v.cyRec*Pa*Math.pow(ram,G_C/(G_C-1));
+  const T3s=Tt2*Math.pow(v.cyCPR,(G_C-1)/G_C);
+  const T3=Tt2+(T3s-Tt2)/v.cyEtaC, Pt3=Pt2*v.cyCPR;
+  if(v.cyTIT<=T3+30)throw biErr("TIT منخفضة جداً: يجب أن تتجاوز حرارة خروج الضاغط T₃ بهامش (T₃="+fmt(T3,1)+" K). ارفع TIT أو خفّض نسبة الضغط.",
+    "TIT too low: it must exceed compressor exit T₃ with margin (T₃="+fmt(T3,1)+" K). Raise TIT or lower the pressure ratio.");
+  const f=(CP_H*v.cyTIT-CP_C*T3)/(v.cyEtaB*v.cyLHV*1e6-CP_H*v.cyTIT);
+  if(!(f>0)||f>0.12)throw biErr("نسبة وقود/هواء غير فيزيائية (f="+f.toFixed(5)+"). راجع TIT والقيمة الحرارية وكفاءة المحرقة.",
+    "Unphysical fuel-air ratio (f="+f.toFixed(5)+"). Check TIT, heating value, and burner efficiency.");
+  if(v.cyBPR>0&&v.cyCPR<v.cyFPR)throw biErr("نسبة ضغط الضاغط الكلية يجب ألا تقل عن نسبة ضغط المروحة (الكلية تشمل مرحلة المروحة للقلب).",
+    "Overall compressor pressure ratio must not be below fan pressure ratio (the overall ratio includes the fan stage for the core).");
+  let Tf=Tt2,PtF=Pt2,wFan=0;
+  if(v.cyBPR>0){const TfS=Tt2*Math.pow(v.cyFPR,(G_C-1)/G_C);Tf=Tt2+(TfS-Tt2)/v.cyEtaF;PtF=Pt2*v.cyFPR;wFan=v.cyBPR*CP_C*(Tf-Tt2);}
+  const wComp=CP_C*(T3-Tt2), wTurb=wComp+wFan;
+  const T5=v.cyTIT-wTurb/((1+f)*CP_H);
+  if(T5<=Ta)throw biErr("حرارة خروج التوربين T₅ ("+fmt(T5,1)+" K) عند/تحت حرارة الجو — شغل التوربين المطلوب أكبر مما تتيحه TIT. خفّض BPR أو نسبة الضغط أو ارفع TIT.",
+    "Turbine exit T₅ ("+fmt(T5,1)+" K) is at/below ambient — required turbine work exceeds what TIT allows. Lower BPR or pressure ratio, or raise TIT.");
+  const T5s=v.cyTIT-(v.cyTIT-T5)/v.cyEtaT;
+  if(T5s<=0)throw biErr("حالة توربين مستحيلة: T₅ الأيزنتروبية غير موجبة. راجع الكفاءات وTIT.",
+    "Impossible turbine state: isentropic T₅ is not positive. Check efficiencies and TIT.");
+  const Pt5=Pt3*Math.pow(T5s/v.cyTIT,G_H/(G_H-1));
+  if(Pt5<=Pa)throw biErr("ضغط خروج التوربين Pt₅ ("+fmt(Pt5,2)+" kPa) لا يتجاوز ضغط الجو — لا دفع ممكن. خفّض الحمل أو ارفع TIT/نسبة الضغط.",
+    "Turbine exit pressure Pt₅ ("+fmt(Pt5,2)+" kPa) does not exceed ambient — no thrust possible. Reduce load or raise TIT/pressure ratio.");
+  if(v.cyBPR>0&&PtF<=Pa)throw biErr("ضغط خروج المروحة ("+fmt(PtF,2)+" kPa) لا يتجاوز ضغط الجو — تيار التجاوز لا يستطيع الخروج. ارفع FPR أو الاسترداد أو ماخ.",
+    "Fan exit pressure ("+fmt(PtF,2)+" kPa) does not exceed ambient — the bypass stream cannot exhaust. Raise FPR, recovery, or Mach.");
+  const core=nozzleJet(T5,Pt5,Pa,G_H,CP_H,v.cyEtaN);
+  const fan=v.cyBPR>0?nozzleJet(Tf,PtF,Pa,G_C,CP_C,v.cyEtaN):{Ve:0,Te:Tf,Pe:Pa,choked:false,pressPerKg:0};
+  const FperCore=(1+f)*core.Ve+v.cyBPR*fan.Ve-(1+v.cyBPR)*V0+(1+f)*core.pressPerKg+v.cyBPR*fan.pressPerKg;
+  if(!(FperCore>0))throw biErr("الدفع النوعي غير موجب بهذه المدخلات — المحرك لا ينتج دفعاً صافياً. راجع ماخ وTIT وBPR.",
+    "Specific thrust is not positive with these inputs — the engine makes no net thrust. Check Mach, TIT, and BPR.");
+  const thrust=FperCore*v.cyMdot, specTot=FperCore/(1+v.cyBPR);
+  const tsfc=f*v.cyMdot/thrust; // kg/(N s)
+  const waste=0.5*((1+f)*Math.pow(core.Ve-V0,2)+v.cyBPR*Math.pow(fan.Ve-V0,2));
+  const useful=FperCore*V0, fuelPow=f*v.cyLHV*1e6;
+  const etaO=useful/fuelPow, etaP=(useful+waste)>0?useful/(useful+waste):0, etaTh=(useful+waste)/fuelPow;
+  const chokeTxt=T(core.choked?"قلب مخنوق":"قلب غير مخنوق",core.choked?"core choked":"core unchoked")+" / "+
+    (v.cyBPR>0?T(fan.choked?"مروحة مخنوقة":"مروحة غير مخنوقة",fan.choked?"fan choked":"fan unchoked"):T("بلا مروحة","no fan"));
+  return {values:{oCyV0:V0,oCyTt2:Tt2,oCyPt2:Pt2,oCyT3:T3,oCyPt3:Pt3,oCyF:f,oCyTf:Tf,oCyT5:T5,oCyPt5:Pt5,
+    oCyVe:core.Ve,oCyVf:fan.Ve,oCyChoke:chokeTxt,oCySpec:specTot,oCyThrust:thrust/1000,oCyTsfc:tsfc*1e6,
+    oCyEtaTh:etaTh*100,oCyEtaP:etaP*100,oCyEtaO:etaO*100},
+    extra:{V0,Tt2,T3,TIT:v.cyTIT,T5,Tf,coreChoked:core.choked,fanChoked:fan.choked,wComp,wFan}};
+}
+/* ---------- module 2: stage ---------- */
+function computeStage(v,mode){
+  const U=v.stU,Ca=v.stCa;
+  const Cth1=Ca*Math.tan(v.stA1*D2R), Cth2=U-Ca*Math.tan(v.stB2*D2R);
+  const beta1=Math.atan2(U-Cth1,Ca)/D2R, alpha2=Math.atan2(Cth2,Ca)/D2R;
+  const W1=Math.hypot(Ca,U-Cth1), W2=Math.hypot(Ca,U-Cth2);
+  const dCth=Cth2-Cth1;
+  let work,PR,T02;
+  if(mode==="comp"){
+    if(dCth<=0)throw biErr("مرحلة ضاغط بلا شغل موجب: Cθ₂ يجب أن تتجاوز Cθ₁. خفّض β₂ أو α₁.",
+      "Compressor stage with no positive work: Cθ₂ must exceed Cθ₁. Reduce β₂ or α₁.");
+    work=U*dCth;const dT=work/CP_C;T02=v.stT01+dT;
+    PR=Math.pow(T02/v.stT01,G_C*v.stEtaP/(G_C-1));
+    var dT0=dT;
+  }else{
+    if(dCth>=0)throw biErr("مرحلة توربين بلا شغل مستخرج: Cθ₁ يجب أن تتجاوز Cθ₂. ارفع α₁ أو β₂.",
+      "Turbine stage with no extracted work: Cθ₁ must exceed Cθ₂. Raise α₁ or β₂.");
+    work=U*(-dCth);const dT=work/CP_H;T02=v.stT01-dT;
+    if(T02<=0)throw biErr("حرارة خروج التوربين غير موجبة — الشغل أكبر من المتاح.","Turbine exit temperature is not positive — work exceeds what is available.");
+    PR=Math.pow(v.stT01/T02,G_H/((G_H-1)*v.stEtaP));
+    var dT0=-dT;
+  }
+  const reaction=1-(Cth1+Cth2)/(2*U);
+  const notes=[];
+  if(reaction<0||reaction>1)notes.push({ar:"تنبيه: درجة رد الفعل خارج [0,1] — مثلثات غير معتادة تعليمياً، راجع الزوايا.",
+    en:"Warning: reaction outside [0,1] — unusual triangles educationally; check the angles."});
+  if(mode==="comp"&&(W2/W1<0.72||(1-W2/W1+Math.abs(dCth)/(2*v.stSigma*W1))>0.6))
+    notes.push({ar:"تنبيه: De Haller منخفض أو معامل انتشار Lieblein مرتفع (>0.6) — خطر انفصال في ضاغط حقيقي.",
+      en:"Warning: low De Haller or high Lieblein diffusion factor (>0.6) — separation risk in a real compressor."});
+  if(mode==="turb")notes.push({ar:"ملاحظة: De Haller ومعامل Lieblein معيارا انتشار للضواغط؛ في التوربين W₂/W₁ نسبة تسارع ومعامل الانتشار غير ذي معنى.",
+    en:"Note: De Haller and Lieblein DF are compressor diffusion criteria; in a turbine W₂/W₁ is an acceleration ratio and DF is not meaningful."});
+  const DH=W2/W1;
+  const DF=1-DH+Math.abs(dCth)/(2*v.stSigma*W1);
+  return {values:{oStCth1:Cth1,oStCth2:Cth2,oStBeta1:beta1,oStAlpha2:alpha2,oStW1:W1,oStW2:W2,
+    oStWork:work/1000,oStDT:dT0,oStPR:PR,oStReact:reaction,oStDH:DH,oStDF:DF},
+    extra:{U,Ca,Cth1,Cth2,mode},
+    note:notes.length?{ar:notes.map(n=>n.ar).join("\n"),en:notes.map(n=>n.en).join("\n")}:null};
+}
+/* ---------- module 3: centrifugal ---------- */
+function centPR(v,N){
+  const U2=Math.PI*v.ceD*N/60;
+  const mu=1-(Math.PI/v.ceZ)*Math.cos(v.ceBs*D2R);
+  const Cr2=v.cePhi*U2;
+  const Cth2=mu*U2-Cr2*Math.tan(v.ceBs*D2R);
+  const work=U2*Cth2, dT=work/CP_C, T02=v.ceT01+dT;
+  const PR=Math.pow(1+v.ceEta*dT/v.ceT01,G_C/(G_C-1));
+  return {U2,mu,Cr2,Cth2,work,dT,T02,PR};}
+function computeCent(v){
+  if(!Number.isInteger(v.ceZ))throw biErr("عدد الشفرات يجب أن يكون عدداً صحيحاً.","Blade count must be an integer.");
+  const r=centPR(v,v.ceN);
+  if(r.U2>1500)throw biErr("سرعة طرف الدفّاعة U₂="+fmt(r.U2,0)+" m/s غير واقعية مادياً لهذا النموذج التعليمي (الحد 1500). خفّض القطر أو سرعة الدوران.",
+    "Impeller tip speed U₂="+fmt(r.U2,0)+" m/s is materially unrealistic for this educational model (limit 1500). Reduce diameter or speed.");
+  if(r.mu<=0||r.mu>1)throw biErr("عامل انزلاق Stodola خارج (0,1] — راجع عدد الشفرات والانحناء الخلفي.",
+    "Stodola slip factor outside (0,1] — check blade count and backsweep.");
+  if(r.Cth2<=0)throw biErr("Cθ₂ غير موجبة: الانحناء الخلفي/التدفق كبيران جداً لهذه السرعة. خفّض φ أو الانحناء.",
+    "Cθ₂ is not positive: backsweep/flow too large for this speed. Reduce φ or backsweep.");
+  const Pt2=v.ceP01*r.PR, C2=Math.hypot(r.Cr2,r.Cth2);
+  const T2=r.T02-C2*C2/(2*CP_C);
+  if(T2<=0)throw biErr("حرارة ساكنة غير موجبة عند خروج الدفّاعة — سرعات غير فيزيائية.","Static temperature at impeller exit is not positive — unphysical velocities.");
+  const P2=Pt2*Math.pow(T2/r.T02,G_C/(G_C-1));
+  const P3=P2+v.ceCpD*(Pt2-P2);
+  const M2=C2/Math.sqrt(G_C*R_GAS*T2);
+  const note=M2>1.2?{ar:"تنبيه: ماخ خروج الدفّاعة ≈"+fmt(M2,2)+" — نموذج الناشر المبسّط بلا خسائر ماخ يفقد الدقة هنا.",
+    en:"Warning: impeller-exit Mach ≈"+fmt(M2,2)+" — the simplified diffuser model with no Mach loss loses accuracy here."}:null;
+  return {note,values:{oCeU2:r.U2,oCeMu:r.mu,oCeCr2:r.Cr2,oCeCth2:r.Cth2,oCeWork:r.work/1000,oCeT02:r.T02,
+    oCePR:r.PR,oCeP2:P2,oCeP3:P3,oCePRd:P3/v.ceP01},extra:{}};
+}
+/* ---------- module 4: actuator disk ---------- */
+function diskVi(T,V0,rho,A){return -V0/2+Math.sqrt(Math.pow(V0/2,2)+T/(2*rho*A));}
+function computeProp(v,mode){
+  const A=Math.PI*v.prD*v.prD/4;
+  let thrust,Pshaft;
+  if(mode==="thrust"){
+    thrust=v.prThrust;Pshaft=v.prPower*1000;
+    if(thrust<=0)throw biErr("الدفع المطلوب يجب أن يكون موجباً في وضع الدفع.","Required thrust must be positive in thrust mode.");
+  }else{
+    const Pideal=v.prPower*1000;
+    if(v.prV0===0){thrust=Math.pow(2*v.prRho*A*Math.pow(Pideal,2),1/3);}
+    else{let lo=0,hi=1;
+      const pAt=t=>t*(v.prV0+diskVi(t,v.prV0,v.prRho,A));
+      while(pAt(hi)<Pideal&&hi<1e12)hi*=2;
+      for(let i=0;i<90;i++){const mid=(lo+hi)/2;if(pAt(mid)<Pideal)lo=mid;else hi=mid;}
+      thrust=(lo+hi)/2;}
+    Pshaft=Pideal;
+  }
+  const vi=diskVi(thrust,v.prV0,v.prRho,A);
+  const Pideal=thrust*(v.prV0+vi);
+  const etaI=v.prV0>0?v.prV0/(v.prV0+vi):0;
+  const etaP=Pshaft>0?thrust*v.prV0/Pshaft:0;
+  const FM=Pshaft>0?Pideal/Pshaft:0;
+  const FMh=Pshaft>0?Math.pow(thrust,1.5)/Math.sqrt(2*v.prRho*A)/Pshaft:0;
+  const J=v.prV0/(v.prN*v.prD);
+  const tipM=Math.hypot(v.prV0,Math.PI*v.prD*v.prN)/v.prA;
+  const notes=[];
+  if(mode==="thrust"&&Pshaft<Pideal)notes.push({ar:"تنبيه: قدرة العمود المدخلة أقل من القدرة المثالية للقرص — غير ممكن فيزيائياً لهذا الدفع.",
+    en:"Warning: entered shaft power is below the ideal disk power — physically impossible for this thrust."});
+  if(tipM>=1)notes.push({ar:"تنبيه: ماخ الطرف ≥ 1 — نموذج القرص غير الانضغاطي لا يصلح هنا.",en:"Warning: tip Mach ≥ 1 — the incompressible disk model is not valid here."});
+  if(mode==="power")notes.push({ar:"ملاحظة: وضع القدرة يعامل القدرة كقدرة مثالية متاحة، لذا FM=1 والدفع حد أعلى مثالي.",
+    en:"Note: power mode treats power as ideal available, so FM=1 and thrust is an ideal upper bound."});
+  const note=notes.length?{ar:notes.map(n=>n.ar).join("\n"),en:notes.map(n=>n.en).join("\n")}:null;
+  return {values:{oPrArea:A,oPrVi:vi,oPrThrust:thrust,oPrPideal:Pideal/1000,oPrEtaI:etaI,oPrEtaP:etaP,
+    oPrFM:FM,oPrFMh:FMh,oPrJ:J,oPrTipM:tipM},extra:{thrust,mode},note};
+}
+/* ---------- module 5: combustion ---------- */
+function computeComb(v){
+  const x=v.coX,y=v.coY,z=v.coZ;
+  if(x+y<=0)throw biErr("الوقود يحتاج كربوناً أو هيدروجيناً (x+y>0).","Fuel needs carbon or hydrogen (x+y>0).");
+  const O2st=x+y/4-z/2;
+  if(O2st<=0)throw biErr("الأكسجين القياسي غير موجب — تركيب وقود غير قابل للاحتراق بهذا النموذج.",
+    "Stoichiometric oxygen is not positive — this fuel composition cannot burn in this model.");
+  const Mfuel=x*12.011+y*1.008+z*15.999;
+  const AFRst=O2st*(31.998+3.76*28.013)/Mfuel;
+  const phi=AFRst/v.coAFR;
+  if(phi>1)throw biErr("φ>1 (غني بالوقود): الاحتراق الكامل ونموذج حرارة اللهب لا يصلحان هنا. ارفع AFR الفعلية إلى "+fmt(AFRst,4)+" على الأقل (φ=1).",
+    "φ>1 (fuel-rich): complete combustion and the flame-temperature model do not apply. Raise actual AFR to at least "+fmt(AFRst,4)+" (φ=1).");
+  const Tad=v.coTreact+v.coEta*v.coLHV*1e6/((v.coAFR+1)*v.coCpP);
+  const O2ex=(1/phi-1)*O2st, N2=3.76*O2st/phi;
+  const prod=fmt(x,2)+" / "+fmt(y/2,2)+" / "+fmt(O2ex,2)+" / "+fmt(N2,2);
+  const note=Tad>3000?{ar:"تنبيه: حرارة لهب تقريبية فوق 3000 K — تقريب cp الثابت بلا تفكك غير موثوق هنا إطلاقاً؛ راجع LHV وAFR.",
+    en:"Warning: approximate flame temperature above 3000 K — the constant-cp no-dissociation approximation is wholly unreliable here; check LHV and AFR."}:null;
+  return {note,values:{oCoO2:O2st,oCoMfuel:Mfuel,oCoAFRst:AFRst,oCoPhi:phi,oCoTad:Tad,
+    oCoCO2:x*44.009/Mfuel,oCoProd:prod},
+    extra:{AFRst,phi,prodExport:[x,y/2,O2ex,N2].map(n=>n.toFixed(4)).join(" / ")}};
+}
+/* ---------- module 6: nozzle ---------- */
+function areaRatio(M,g){return (1/M)*Math.pow((2/(g+1))*(1+(g-1)/2*M*M),(g+1)/(2*(g-1)));}
+function machFromArea(ratio,g,branch){
+  if(ratio===1)return 1;
+  let lo,hi;
+  if(branch==="sub"){lo=1e-6;hi=1;
+    for(let i=0;i<100;i++){const mid=(lo+hi)/2;if(areaRatio(mid,g)>ratio)lo=mid;else hi=mid;}}
+  else{lo=1;hi=50;
+    for(let i=0;i<100;i++){const mid=(lo+hi)/2;if(areaRatio(mid,g)>ratio)hi=mid;else lo=mid;}}
+  return (lo+hi)/2;}
+function computeNozzle(v,branch){
+  const g=v.nzGamma;
+  if(v.nzPb>=v.nzPt)throw biErr("الضغط الخلفي يجب أن يكون أقل من الضغط الكلي لحدوث تدفق.",
+    "Back pressure must be below total pressure for flow to occur.");
+  const NPR=v.nzPt/v.nzPb;
+  const crit=Math.pow((g+1)/2,g/(g-1));
+  const MePb=Math.sqrt(2/(g-1)*(Math.pow(NPR,(g-1)/g)-1));
+  const Msub=machFromArea(v.nzRatio,g,"sub"), Msup=machFromArea(v.nzRatio,g,"sup");
+  const Msel=branch==="sub"?Msub:Msup;
+  const PeSub=v.nzPt/Math.pow(1+(g-1)/2*Msub*Msub,g/(g-1));
+  const choked=v.nzPb<=PeSub; /* first critical back pressure (C-D nozzle) */
+  let Te,Pe,Ve;const notes=[];
+  if(!choked){
+    Te=v.nzTt/(1+(g-1)/2*MePb*MePb);Pe=v.nzPb;
+    Ve=MePb*Math.sqrt(g*v.nzR*Te);
+    notes.push({ar:"غير مخنوقة: حالة الخروج الفعلية هي ماخ الضغط الخلفي مع Pe=Pb؛ ماخا الفرعين قيم أيزنتروبية افتراضية لنسبة المساحة.",
+      en:"Unchoked: actual exit state is the back-pressure Mach with Pe=Pb; branch Machs are hypothetical isentropic values for the area ratio."});
+  }else{
+    Te=v.nzTt/(1+(g-1)/2*Msel*Msel);
+    Pe=v.nzPt/Math.pow(1+(g-1)/2*Msel*Msel,g/(g-1));
+    Ve=Msel*Math.sqrt(g*v.nzR*Te);
+    if(branch==="sub"&&v.nzPb<PeSub-1e-9)
+      notes.push({ar:"تنبيه: الفرع دون الصوتي غير قابل للتحقق عند هذا الضغط الخلفي (يتحقق فقط عند Pb=Pe دون الصوتي)؛ Pe/Ve/Cf قيم فرع افتراضية.",
+        en:"Warning: subsonic branch is unattainable at this back pressure (only at Pb = subsonic Pe); Pe/Ve/Cf are hypothetical branch values."});
+    if(branch==="sup"){
+      const pShock=Pe*(1+2*g/(g+1)*(Msup*Msup-1));
+      if(v.nzPb>pShock)notes.push({ar:"تنبيه: الضغط الخلفي فوق ضغط صدمة الخروج — صدمة داخل الفوهة؛ Pe/Ve/Cf قيم فرع أيزنتروبي افتراضية لا حالة خروج فعلية.",
+        en:"Warning: back pressure above shock-at-exit pressure — shock inside the nozzle; Pe/Ve/Cf are hypothetical isentropic-branch values, not the actual exit state."});
+    }
+  }
+  const Ae=v.nzAt*v.nzRatio;
+  let mdot;
+  if(choked){mdot=v.nzPt*1000*v.nzAt/Math.sqrt(v.nzTt)*Math.sqrt(g/v.nzR)*
+    Math.pow(1+(g-1)/2,-(g+1)/(2*(g-1)));}
+  else{mdot=v.nzPt*1000*Ae/Math.sqrt(v.nzTt)*Math.sqrt(g/v.nzR)*MePb*
+    Math.pow(1+(g-1)/2*MePb*MePb,-(g+1)/(2*(g-1)));}
+  const F=mdot*Ve+(Pe-v.nzPb)*1000*Ae;
+  const Cf=F/(v.nzPt*1000*v.nzAt);
+  return {note:notes.length?{ar:notes.map(n=>n.ar).join("\n"),en:notes.map(n=>n.en).join("\n")}:null,
+    values:{oNzNPR:NPR,oNzCrit:crit,oNzChoked:T(choked?"نعم — مخنوقة":"لا",choked?"Yes — choked":"No"),
+    oNzMePb:MePb,oNzMsub:Msub,oNzMsup:Msup,oNzMsel:Msel,oNzPe:Pe,oNzVe:Ve,oNzMdot:mdot,oNzCf:Cf},
+    extra:{g,branch}};
+}
+/* ---------- module 7: Rankine ---------- */
+function computeRankine(v,reheat){
+  if(v.rkS2<v.rkS1-1e-9)throw biErr("s₂ < s₁ ينتهك القانون الثاني لتوربين أديباتي — راجع قيم جداول البخار.",
+    "s₂ < s₁ violates the second law for an adiabatic turbine — check your steam-table values.");
+  if(v.rkH2s>=v.rkH1)throw biErr("h₂s يجب أن تكون أقل من h₁ لاستخراج شغل.","h₂s must be below h₁ to extract work.");
+  if(v.rkPb*1000<=v.rkPc)throw biErr("ضغط الغلاية يجب أن يتجاوز ضغط المكثف.","Boiler pressure must exceed condenser pressure.");
+  if(v.rkH2s<v.rkH3)throw biErr("h₂s أقل من h₃ (سائل المكثف) — مستحيل عند ضغط المكثف. راجع جداول البخار.",
+    "h₂s is below h₃ (condenser liquid) — impossible at condenser pressure. Check the steam tables.");
+  const h2=v.rkH1-v.rkEtaT*(v.rkH1-v.rkH2s);
+  const wp=v.rkV3*(v.rkPb*1000-v.rkPc)/v.rkEtaP;
+  const h4=v.rkH3+wp;
+  let wt,qin,qout;
+  if(reheat){
+    if(v.rkHb<=h2)throw biErr("h إعادة التسخين يجب أن تتجاوز h₂ (خروج HP).","Reheat h must exceed h₂ (HP exit).");
+    if(v.rkHcs<v.rkH3)throw biErr("h خروج LP الأيزنتروبية أقل من h₃ — مستحيل عند ضغط المكثف.",
+      "LP isentropic exit h is below h₃ — impossible at condenser pressure.");
+    if(v.rkHcs>=v.rkHb)throw biErr("h خروج LP الأيزنتروبية يجب أن تكون أقل من h إعادة التسخين.",
+      "LP isentropic exit h must be below reheat h.");
+    const hc=v.rkHb-v.rkEtaT*(v.rkHb-v.rkHcs);
+    wt=(v.rkH1-h2)+(v.rkHb-hc);
+    qin=(v.rkH1-h4)+(v.rkHb-h2);
+    qout=hc-v.rkH3;
+    var hExit=hc;
+  }else{
+    wt=v.rkH1-h2;qin=v.rkH1-h4;qout=h2-v.rkH3;var hExit=h2;
+  }
+  if(h4>=v.rkH1)throw biErr("h₄ بعد المضخة لا تقل عن h₁ — لا حرارة غلاية موجبة. راجع قيم h.",
+    "h₄ after the pump is not below h₁ — no positive boiler heat. Check h values.");
+  if(hExit<=v.rkH3)throw biErr("h خروج التوربين لا تتجاوز h₃ — ترتيب إنثالبي مستحيل.",
+    "Turbine-exit h does not exceed h₃ — impossible enthalpy ordering.");
+  const wnet=wt-wp;
+  if(qin<=0||wnet<=0)throw biErr("حرارة مدخلة أو شغل صافٍ غير موجب — راجع قيم h من جداول البخار.",
+    "Heat input or net work is not positive — check the h values from your steam tables.");
+  const eta=wnet/qin;
+  if(eta>=1)throw biErr("كفاءة ≥ 100% مستحيلة — قيم h غير متسقة.","Efficiency ≥ 100% is impossible — h values are inconsistent.");
+  const mdot=v.rkPower*1000/wnet;
+  return {values:{oRkH2:hExit,oRkWt:wt,oRkWp:wp,oRkH4:h4,oRkQin:qin,oRkQout:qout,oRkWnet:wnet,
+    oRkEta:eta*100,oRkSSC:3600/wnet,oRkMdot:mdot,oRkQcond:mdot*qout/1000},extra:{reheat}};
+}
+/* ---------- module 8: strict CSV ---------- */
+const CSV_MAX_BYTES=2000000, CSV_MAX_ROWS=5000;
+let CSVRES=null, csvSource=null, csvAnalysedText=null, csvErrorMsg=null, csvFileNameRaw="";
+function isSyntheticPts(pts){try{const sp=parseCsv(syntheticSampleText());
+  return pts.length===sp.length&&pts.every((p,i)=>p.x===sp[i].x&&p.y===sp[i].y);}catch(_){return false;}}
+function syntheticSampleText(){
+  let seed=52;const rnd=()=>{seed=(1103515245*seed+12345)%2147483648;return seed/2147483648;};
+  const lines=["corrected_flow_kg_s,pressure_ratio"];
+  for(let i=0;i<17;i++){const x=30+i*2.5;const pr=32-0.010*Math.pow(x-34,2)+(rnd()-0.5)*0.6;
+    lines.push(x.toFixed(1)+","+pr.toFixed(3));}
+  return lines.join("\n");}
+function parseCsv(text){
+  if(typeof text!=="string")throw biErr("لا نص CSV.","No CSV text.");
+  if(new Blob([text]).size>CSV_MAX_BYTES)throw biErr("CSV أكبر من 2MB — مرفوض.","CSV larger than 2MB — rejected.");
+  let t=text;
+  if(t.charCodeAt(0)===0xFEFF)t=t.slice(1);
+  const rawLines=t.split(/\r\n|\r|\n/);
+  const lines=[]; // {n: physical line number, s}
+  rawLines.forEach((s,i)=>{if(s.trim()!=="")lines.push({n:i+1,s});});
+  if(lines.length===0)throw biErr("CSV فارغ.","CSV is empty.");
+  if(lines[0].s.trim()!=="corrected_flow_kg_s,pressure_ratio")
+    throw biErr("سطر "+lines[0].n+": الترويسة يجب أن تكون بالضبط corrected_flow_kg_s,pressure_ratio",
+      "Line "+lines[0].n+": header must be exactly corrected_flow_kg_s,pressure_ratio");
+  const rows=lines.slice(1);
+  if(rows.length>CSV_MAX_ROWS)throw biErr("أكثر من "+CSV_MAX_ROWS+" صف بيانات — مرفوض.","More than "+CSV_MAX_ROWS+" data rows — rejected.");
+  if(rows.length<3)throw biErr("يلزم 3 صفوف بيانات على الأقل لملاءمة تربيعية.","At least 3 data rows are needed for a quadratic fit.");
+  const pts=[],seen=new Set();
+  const numRe=/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
+  for(const {n,s} of rows){
+    const cells=s.split(",");
+    if(cells.length!==2)throw biErr("سطر "+n+": يلزم عمودان بالضبط.","Line "+n+": exactly two columns required.");
+    const a=cells[0].trim(),b=cells[1].trim();
+    if(a.length>32||b.length>32)
+      throw biErr("سطر "+n+": خلية طويلة جداً (الحد 32 حرفاً).","Line "+n+": cell too long (32-char limit).");
+    if(!numRe.test(a)||!numRe.test(b))
+      throw biErr("سطر "+n+": قيمة غير رقمية عشرية منتهية (تُرفض الصيغ والنصوص).",
+        "Line "+n+": non-decimal or non-finite value (formulas and text are rejected).");
+    const x=Number(a),y=Number(b);
+    if(!Number.isFinite(x)||!Number.isFinite(y))
+      throw biErr("سطر "+n+": قيمة غير منتهية.","Line "+n+": non-finite value.");
+    if(x<=0||y<=0)
+      throw biErr("سطر "+n+": التدفق ونسبة الضغط يجب أن يكونا موجبين (السالب/الصفر مرفوض).",
+        "Line "+n+": flow and pressure ratio must be positive (negative/zero rejected).");
+    if(x>1e6||y>1000)
+      throw biErr("سطر "+n+": قيمة ضخمة خارج حدود الخريطة (تدفق ≤1e6 kg/s، نسبة ضغط ≤1000).",
+        "Line "+n+": magnitude outside map bounds (flow ≤1e6 kg/s, pressure ratio ≤1000).");
+    if(seen.has(x))throw biErr("سطر "+n+": تدفق مصحح مكرر ("+a+") — مرفوض بلا تطبيع صامت.",
+      "Line "+n+": duplicate corrected flow ("+a+") — rejected, no silent normalisation.");
+    seen.add(x);pts.push({x,y});}
+  return pts;}
+function quadFit(pts){
+  const n=pts.length;
+  const x0=pts.reduce((a,p)=>a+p.x,0)/n;
+  let sc=0;pts.forEach(p=>{sc=Math.max(sc,Math.abs(p.x-x0));});
+  if(!(sc>0))throw biErr("ملاءمة مفردة: كل التدفقات متطابقة.","Singular fit: all flows identical.");
+  let Su=0,Su2=0,Su3=0,Su4=0,Sy=0,Suy=0,Su2y=0;
+  for(const p of pts){const u=(p.x-x0)/sc,y=p.y;
+    Su+=u;Su2+=u*u;Su3+=u*u*u;Su4+=u*u*u*u;Sy+=y;Suy+=u*y;Su2y+=u*u*y;}
+  const A=[[n,Su,Su2,Sy],[Su,Su2,Su3,Suy],[Su2,Su3,Su4,Su2y]];
+  for(let i=0;i<3;i++){
+    let piv=i;for(let r=i+1;r<3;r++)if(Math.abs(A[r][i])>Math.abs(A[piv][i]))piv=r;
+    if(Math.abs(A[piv][i])<1e-12)throw biErr("ملاءمة مفردة: نقاط غير كافية التوزيع.","Singular fit: points are not spread enough.");
+    const tmp=A[i];A[i]=A[piv];A[piv]=tmp;
+    for(let r=0;r<3;r++){if(r===i)continue;const f=A[r][i]/A[i][i];
+      for(let c=i;c<4;c++)A[r][c]-=f*A[i][c];}}
+  const C=A[0][3]/A[0][0],B=A[1][3]/A[1][1],Aq=A[2][3]/A[2][2];
+  /* y = Aq*u^2+B*u+C, u=(x-x0)/sc  ->  y = a x^2 + b x + c */
+  const a=Aq/(sc*sc), b=B/sc-2*Aq*x0/(sc*sc), c=C-B*x0/sc+Aq*x0*x0/(sc*sc);
+  const ybar=Sy/n;let ssr=0,sst=0;
+  for(const p of pts){const yh=a*p.x*p.x+b*p.x+c;ssr+=(p.y-yh)*(p.y-yh);sst+=(p.y-ybar)*(p.y-ybar);}
+  const R2=sst>0?1-ssr/sst:(ssr<1e-18?1:0);
+  if(![a,b,c,R2].every(Number.isFinite))
+    throw biErr("ملاءمة غير منتهية — قيم الخريطة خارج قدرة النموذج.","Non-finite fit — map values beyond model capacity.");
+  return {a,b,c,R2};}
+function analyseCsv(source){
+  const text=$("csvText").value;
+  try{
+    const pts=parseCsv(text);const fit=quadFit(pts);
+    CSVRES={pts,fit};csvSource=isSyntheticPts(pts)?"synthetic":"user";csvAnalysedText=text;
+    csvErrorMsg=null;setText($("csvWarn"),"");
+    logEvent(source==="synthetic"?"حُلّلت عيّنة CSV اصطناعية موسومة ("+pts.length+" نقطة).":"حُلّل CSV المستخدم ("+pts.length+" نقطة).",
+      source==="synthetic"?"Labelled synthetic CSV sample analysed ("+pts.length+" points).":"User CSV analysed ("+pts.length+" points).");
+  }catch(e){
+    CSVRES=null;csvSource=null;csvAnalysedText=null;
+    csvErrorMsg={ar:e.ar||e.message,en:e.en||e.message};
+    setText($("csvWarn"),T(csvErrorMsg.ar,csvErrorMsg.en));
+    logEvent("رُفض CSV: "+(e.ar||e.message),"CSV rejected: "+(e.en||e.message));
+  }
+  render();}
+/* ---------- render ---------- */
+let STATE=null, lastValiditySig="";
+const COMPUTE={
+  cycle:v=>computeCycle(v),
+  stage:v=>computeStage(v,$("stMode").value),
+  cent:v=>computeCent(v),
+  prop:v=>computeProp(v,$("prMode").value),
+  comb:v=>computeComb(v),
+  nozzle:v=>computeNozzle(v,$("nzBranchSel").value),
+  rankine:v=>computeRankine(v,$("rkReheatOn").checked),
+};
+function render(){
+  const R={modules:{},inputs:{}};
+  const invalid=[];
+  for(const mod of Object.keys(COMPUTE)){
+    let skip=null;
+    if(mod==="prop"&&$("prMode").value==="power")skip=["prThrust"];
+    if(mod==="rankine"&&!$("rkReheatOn").checked)skip=["rkHb","rkHcs"];
+    const {vals,errs}=readFields(mod,skip);
+    if(mod==="cycle"&&vals.cyBPR===0){/* fan fields validated but unused at BPR=0 is fine */}
+    FIELD_META[mod].forEach(f=>{const el=$(f.id);if(el)el.removeAttribute("aria-invalid");});
+    errs.forEach(e=>{const el=$(e.f.id);if(el){el.setAttribute("aria-invalid","true");
+      el.setAttribute("aria-describedby",mod+"Warn");}});
+    R.inputs[mod]=vals;
+    const warnEl=$(mod+"Warn");
+    if(errs.length){R.modules[mod]={ok:false};invalid.push(mod);
+      setText(warnEl,fieldErrText(errs));
+      for(const o of OUT_META[mod]){const el=$(o.id);if(el)el.textContent="—";}
+      continue;}
+    try{
+      const res=COMPUTE[mod](vals);
+      R.modules[mod]={ok:true,values:res.values,extra:res.extra};
+      setText(warnEl,res.note?T(res.note.ar,res.note.en):"");
+      for(const o of OUT_META[mod]){const el=$(o.id);if(!el)continue;
+        const val=res.values[o.id];
+        el.textContent=(typeof val==="string")?val:fmt(val,o.dec)+(o.unit&&o.unit!=="—"?" "+o.unit:"");}
+    }catch(e){
+      R.modules[mod]={ok:false};invalid.push(mod);
+      setText(warnEl,T(e.ar||e.message,e.en||e.message));
+      for(const o of OUT_META[mod]){const el=$(o.id);if(el)el.textContent="—";}
+    }
+  }
+  /* csv module */
+  const cv=readFields("csv");R.inputs.csv=cv.vals;
+  let csvVals=null;
+  const csvTextNow=$("csvText").value;
+  if(CSVRES&&csvAnalysedText===csvTextNow&&cv.errs.length===0){
+    const {a,b,c,R2}=CSVRES.fit;const xop=cv.vals.cvFlowOp;
+    const fitOp=a*xop*xop+b*xop+c;
+    const xs=CSVRES.pts.map(p=>p.x);
+    if(!Number.isFinite(fitOp)||fitOp<=0){
+      R.modules.csv={ok:false};invalid.push("csv");
+      setText($("csvWarn"),T("نسبة الضغط الملائمة عند نقطة التشغيل غير موجبة — نقطة التشغيل بعيدة جداً عن بيانات الخريطة (استقراء). قرّب التدفق من مدى البيانات.",
+        "Fitted pressure ratio at the operating point is not positive — operating point far outside the map data (extrapolation). Move flow into the data range."));
+    }else{
+      const margin=(fitOp/cv.vals.cvPrOp-1)*100;
+      csvVals={oCvN:CSVRES.pts.length,oCvA:a,oCvB:b,oCvC:c,oCvR2:R2,oCvFitOp:fitOp,oCvMargin:margin,
+        oCvSource:csvSource==="synthetic"?T("اصطناعية موسومة","Synthetic (labelled)"):T("بيانات المستخدم","User data")};
+      R.modules.csv={ok:true,values:csvVals,extra:{source:csvSource}};
+      if(xop<Math.min(...xs)||xop>Math.max(...xs))
+        setText($("csvWarn"),T("تنبيه: تدفق نقطة التشغيل خارج مدى بيانات الخريطة — هامش surge استقراء تقريبي.",
+          "Warning: operating flow outside the map data range — surge margin is an extrapolated approximation."));
+      else setText($("csvWarn"),"");
+    }
+  }else{
+    R.modules.csv={ok:false};invalid.push("csv");
+    if(cv.errs.length)setText($("csvWarn"),fieldErrText(cv.errs));
+    else if(CSVRES&&csvAnalysedText!==csvTextNow)
+      setText($("csvWarn"),T("عُدّل النص بعد التحليل — أعد التحليل لتحديث النتائج.","Text edited after analysis — re-analyse to update results."));
+    else if(csvErrorMsg)setText($("csvWarn"),T(csvErrorMsg.ar,csvErrorMsg.en));
+    else if(csvTextNow.trim()==="")
+      setText($("csvWarn"),T("لا بيانات CSV محللة — الصق خريطة أو استخدم العيّنة الاصطناعية الموسومة.",
+        "No analysed CSV data — paste a map or use the labelled synthetic sample."));
+  }
+  for(const o of OUT_META.csv){const el=$(o.id);if(!el)continue;
+    if(csvVals){const val=csvVals[o.id];
+      el.textContent=(typeof val==="string")?val:fmt(val,o.dec)+(o.unit&&o.unit!=="—"?" "+o.unit:"");}
+    else el.textContent="—";}
+  STATE=R;
+  renderKpis(R,invalid);
+  drawCharts(R);
+  const sig=invalid.join(",")+"|"+(R.modules.csv.ok?"csvok":"csvno");
+  if(sig!==lastValiditySig){const first=lastValiditySig==="";
+    lastValiditySig=sig;
+    if(!first)logEvent(invalid.length?"أقسام غير صالحة: "+invalid.length:"كل الأقسام صالحة الآن.",
+      invalid.length?"Invalid sections: "+invalid.length:"All sections valid now.");}
+}
+function kpiVal(R,mod,key){const m=R.modules[mod];return m&&m.ok?m.values[key]:null;}
+function renderKpis(R,invalid){
+  const set=(id,val,dec)=>{const el=$(id);if(el)el.textContent=val===null?"—":fmt(val,dec);};
+  set("kSpec",kpiVal(R,"cycle","oCySpec"),2);
+  set("kThrust",kpiVal(R,"cycle","oCyThrust"),3);
+  set("kTsfc",kpiVal(R,"cycle","oCyTsfc"),3);
+  set("kEtaO",kpiVal(R,"cycle","oCyEtaO"),2);
+  set("kF",kpiVal(R,"cycle","oCyF"),5);
+  set("kVe",kpiVal(R,"cycle","oCyVe"),1);
+  set("kStagePR",kpiVal(R,"stage","oStPR"),4);
+  set("kReact",kpiVal(R,"stage","oStReact"),4);
+  set("kDH",kpiVal(R,"stage","oStDH"),4);
+  set("kCentPR",kpiVal(R,"cent","oCePR"),3);
+  set("kPropEta",kpiVal(R,"prop","oPrEtaI"),4);
+  set("kAFRst",kpiVal(R,"comb","oCoAFRst"),3);
+  set("kPhi",kpiVal(R,"comb","oCoPhi"),4);
+  set("kTad",kpiVal(R,"comb","oCoTad"),0);
+  set("kNzM",kpiVal(R,"nozzle","oNzMsel"),3);
+  set("kCf",kpiVal(R,"nozzle","oNzCf"),4);
+  set("kRkEta",kpiVal(R,"rankine","oRkEta"),2);
+  set("kSurge",kpiVal(R,"csv","oCvMargin"),2);
+  const names={cycle:T("الدورة","Cycle"),stage:T("المرحلة","Stage"),cent:T("الطرد المركزي","Centrifugal"),
+    prop:T("المروحة","Propeller"),comb:T("الاحتراق","Combustion"),nozzle:T("الفوهة","Nozzle"),rankine:T("رانكين","Rankine"),csv:T("خريطة CSV","CSV map")};
+  setText($("dashSummary"),invalid.length?
+    T("أقسام غير صالحة (مؤشراتها ممسوحة): ","Invalid sections (their indicators cleared): ")+invalid.map(m=>names[m]).join(LANG==="ar"?"، ":", "):
+    I18N.dashOk[LANG==="ar"?0:1]);
+  $("dashboard").classList.toggle("stale",invalid.length>0);
+}
+/* ---------- charts ---------- */
+function setupCanvas(cv){const dpr=Math.min(window.devicePixelRatio||1,1.5);
+  if(!cv.dataset.baseH)cv.dataset.baseH=cv.getAttribute("height")||260;
+  const w=cv.clientWidth||600,h=Number(cv.dataset.baseH)||260;
+  const bw=Math.round(w*dpr),bh=Math.round(h*dpr);
+  if(cv.width!==bw)cv.width=bw;
+  if(cv.height!==bh)cv.height=bh;
+  const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx,w,h};}
+function axes(ctx,w,h,xlab,ylab){
+  ctx.strokeStyle="rgba(125,211,252,.5)";ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(52,14);ctx.lineTo(52,h-36);ctx.lineTo(w-14,h-36);ctx.stroke();
+  ctx.fillStyle="#a5c8ea";ctx.font="12px system-ui";ctx.textAlign="center";
+  ctx.fillText(xlab,w/2,h-10);
+  ctx.save();ctx.translate(14,h/2);ctx.rotate(-Math.PI/2);ctx.fillText(ylab,0,0);ctx.restore();}
+function lineChart(id,series,xlab,ylab,points){
+  const cv=$(id);if(!cv)return;const {ctx,w,h}=setupCanvas(cv);
+  ctx.clearRect(0,0,w,h);
+  const title=I18N[cv.dataset.chart]?I18N[cv.dataset.chart][LANG==="ar"?0:1]:"";
+  ctx.fillStyle="#eaf6ff";ctx.font="bold 13px system-ui";ctx.textAlign="center";ctx.fillText(title,w/2,16);
+  axes(ctx,w,h,xlab,ylab);
+  let all=[];series.forEach(s=>all=all.concat(s.pts));if(points)all=all.concat(points);
+  all=all.filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1]));
+  if(!all.length){ctx.fillStyle="#fca5a5";ctx.fillText(T("لا بيانات صالحة","No valid data"),w/2,h/2);return;}
+  let xmin=Math.min(...all.map(p=>p[0])),xmax=Math.max(...all.map(p=>p[0]));
+  let ymin=Math.min(...all.map(p=>p[1])),ymax=Math.max(...all.map(p=>p[1]));
+  if(xmax===xmin){xmax=xmin+1;}if(ymax===ymin){ymax=ymin+1;}
+  const ypad=(ymax-ymin)*0.12;ymin-=ypad;ymax+=ypad;
+  const X=x=>52+(x-xmin)/(xmax-xmin)*(w-70), Y=y=>h-36-(y-ymin)/(ymax-ymin)*(h-64);
+  ctx.fillStyle="#a5c8ea";ctx.font="11px system-ui";ctx.textAlign="left";
+  ctx.fillText(fmt(ymax,2),4,26);ctx.fillText(fmt(ymin,2),4,h-38);
+  ctx.textAlign="right";ctx.fillText(fmt(xmax,2),w-14,h-22);
+  ctx.textAlign="left";ctx.fillText(fmt(xmin,2),52,h-22);
+  series.forEach(s=>{ctx.strokeStyle=s.color;ctx.lineWidth=2.4;ctx.beginPath();
+    s.pts.forEach((p,i)=>{if(!Number.isFinite(p[1]))return;const px=X(p[0]),py=Y(p[1]);
+      if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);});ctx.stroke();});
+  if(points){ctx.fillStyle="#fcd34d";points.forEach(p=>{ctx.beginPath();
+    ctx.arc(X(p[0]),Y(p[1]),3.4,0,2*Math.PI);ctx.fill();});}
+}
+function barChart(id,items,ylab){
+  const cv=$(id);if(!cv)return;const {ctx,w,h}=setupCanvas(cv);
+  ctx.clearRect(0,0,w,h);
+  const title=I18N[cv.dataset.chart]?I18N[cv.dataset.chart][LANG==="ar"?0:1]:"";
+  ctx.fillStyle="#eaf6ff";ctx.font="bold 13px system-ui";ctx.textAlign="center";ctx.fillText(title,w/2,16);
+  axes(ctx,w,h,"",ylab);
+  const vals=items.filter(i=>Number.isFinite(i.v));
+  if(!vals.length){ctx.fillStyle="#fca5a5";ctx.fillText(T("لا بيانات صالحة","No valid data"),w/2,h/2);return;}
+  const vmax=Math.max(...vals.map(i=>Math.abs(i.v)))||1;
+  const bw=(w-80)/items.length;
+  const colors=["#34d399","#38bdf8","#a78bfa","#f59e0b","#f472b6","#2dd4bf"];
+  items.forEach((it,i)=>{if(!Number.isFinite(it.v))return;
+    const bh=Math.abs(it.v)/vmax*(h-90);const x=56+i*bw+4;
+    ctx.fillStyle=colors[i%colors.length];
+    ctx.fillRect(x,h-36-bh,bw-10,bh);
+    ctx.fillStyle="#eaf6ff";ctx.font="11px system-ui";ctx.textAlign="center";
+    ctx.fillText(fmt(it.v,Math.abs(it.v)>=100?0:2),x+(bw-10)/2,h-42-bh);
+    ctx.fillStyle="#a5c8ea";ctx.fillText(it.label,x+(bw-10)/2,h-22);});
+}
+function drawTriangles(R){
+  const cv=$("stageChart");if(!cv)return;const {ctx,w,h}=setupCanvas(cv);
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle="#eaf6ff";ctx.font="bold 13px system-ui";ctx.textAlign="center";
+  ctx.fillText(I18N.chartStage[LANG==="ar"?0:1],w/2,16);
+  const m=R.modules.stage;
+  if(!m.ok){ctx.fillStyle="#fca5a5";ctx.fillText(T("لا بيانات صالحة","No valid data"),w/2,h/2);return;}
+  const {U,Ca,Cth1,Cth2}=m.extra;
+  const xmin=Math.min(0,U,Cth1,Cth2),xmax=Math.max(0,U,Cth1,Cth2);
+  const scale=Math.min((w-150)/Math.max(xmax-xmin,1),(h-110)/Math.max(Ca,1));
+  const ox=70-xmin*scale,oy=h-46;
+  const px=x=>ox+x*scale, py=y=>oy-y*scale;
+  const arrow=(x1,y1,x2,y2,color,label,dy)=>{
+    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.moveTo(px(x1),py(y1));ctx.lineTo(px(x2),py(y2));ctx.stroke();
+    const ang=Math.atan2(py(y2)-py(y1),px(x2)-px(x1));
+    ctx.beginPath();ctx.moveTo(px(x2),py(y2));
+    ctx.lineTo(px(x2)-9*Math.cos(ang-0.42),py(y2)-9*Math.sin(ang-0.42));
+    ctx.lineTo(px(x2)-9*Math.cos(ang+0.42),py(y2)-9*Math.sin(ang+0.42));
+    ctx.closePath();ctx.fill();
+    ctx.font="bold 12px system-ui";ctx.textAlign="left";
+    ctx.fillText(label,px(x2)+6,py(y2)+(dy||-4));};
+  /* inlet triangle: U along x, C1=(Cth1,Ca), W1=C1-U */
+  arrow(0,0,U,0,"#fcd34d","U");
+  arrow(0,0,Cth1,Ca,"#38bdf8","C₁",-14);
+  arrow(U,0,Cth1,Ca,"#a78bfa","W₁",16);
+  /* outlet triangle shifted up visually by drawing from same origin, dashed */
+  ctx.setLineDash([6,4]);
+  arrow(0,0,Cth2,Ca,"#34d399","C₂",-14);
+  arrow(U,0,Cth2,Ca,"#f472b6","W₂",16);
+  ctx.setLineDash([]);
+  ctx.fillStyle="#a5c8ea";ctx.font="11px system-ui";ctx.textAlign="left";
+  ctx.fillText(T("أفقي: Cθ · عمودي: Ca (m/s) · متقطع=خروج","Horiz: Cθ · Vert: Ca (m/s) · dashed=outlet"),56,h-12);
+}
+function drawCharts(R){
+  /* dashboard bars */
+  const dashItems=[
+    {label:T("دفع نوعي","Spec.thr"),v:kpiVal(R,"cycle","oCySpec")},
+    {label:"TSFC×10",v:(kpiVal(R,"cycle","oCyTsfc")||NaN)*10},
+    {label:T("نفث","Jet"),v:kpiVal(R,"cycle","oCyVe")},
+    {label:T("لهب/10","Flame/10"),v:(kpiVal(R,"comb","oCoTad")||NaN)/10},
+    {label:T("ماخ×100","Mach×100"),v:(kpiVal(R,"nozzle","oNzMsel")||NaN)*100},
+    {label:T("رانكين%","Rankine%"),v:kpiVal(R,"rankine","oRkEta")}];
+  barChart("dashChart",dashItems,T("قيمة","Value"));
+  const cy=R.modules.cycle;
+  if(cy.ok){const e=cy.extra;
+    barChart("cycleChart",[
+      {label:"Tt₂",v:e.Tt2},{label:"T₃",v:e.T3},{label:"TIT",v:e.TIT},
+      {label:"T₅",v:e.T5},{label:T("مروحة","Fan"),v:e.Tf}],"K");}
+  else barChart("cycleChart",[],"K");
+  drawTriangles(R);
+  const ce=R.inputs.cent;
+  if(R.modules.cent.ok&&ce.ceN){const pts=[];
+    for(let i=0;i<=24;i++){const N=ce.ceN*(0.4+0.6*i/24);
+      try{pts.push([N,centPR(ce,N).PR]);}catch(_){}}
+    lineChart("centChart",[{pts,color:"#38bdf8"}],T("سرعة الدوران rpm (φ ثابت)","Speed rpm (constant φ)"),"PR");}
+  else lineChart("centChart",[],T("سرعة الدوران rpm","Speed rpm"),"PR");
+  const pr=R.inputs.prop;
+  if(R.modules.prop.ok&&pr.prD){const A=Math.PI*pr.prD*pr.prD/4;const thr=R.modules.prop.values.oPrThrust;const pts=[];
+    const Vmax=Math.max(pr.prV0*1.6,60);
+    for(let i=0;i<=24;i++){const V=Vmax*i/24;pts.push([V,thr*(V+diskVi(thr,V,pr.prRho,A))/1000]);}
+    lineChart("propChart",[{pts,color:"#34d399"}],T("سرعة الطيران V (m/s)","Flight speed V (m/s)"),"Pideal (kW)",
+      [[pr.prV0,R.modules.prop.values.oPrPideal]]);}
+  else lineChart("propChart",[],T("سرعة الطيران V (m/s)","Flight speed V (m/s)"),"Pideal (kW)");
+  const co=R.inputs.comb;
+  if(R.modules.comb.ok){const pts=[];
+    for(let i=1;i<=20;i++){const phi=i/20;const afr=R.modules.comb.extra.AFRst/phi;
+      pts.push([phi,co.coTreact+co.coEta*co.coLHV*1e6/((afr+1)*co.coCpP)]);}
+    lineChart("combChart",[{pts,color:"#f59e0b"}],"φ","Tad (K)",
+      [[R.modules.comb.values.oCoPhi,R.modules.comb.values.oCoTad]]);}
+  else lineChart("combChart",[],"φ","Tad (K)");
+  const nz=R.inputs.nozzle;
+  if(R.modules.nozzle.ok){const g=nz.nzGamma;const pts=[];
+    for(let i=0;i<=40;i++){const M=0.15+ (3-0.15)*i/40;pts.push([M,Math.min(areaRatio(M,g),8)]);}
+    lineChart("nozzleChart",[{pts,color:"#a78bfa"}],T("ماخ","Mach"),T("A/A* (مقصوص عند 8)","A/A* (capped at 8)"),
+      [[R.modules.nozzle.values.oNzMsel,Math.min(nz.nzRatio,8)]]);}
+  else lineChart("nozzleChart",[],T("ماخ","Mach"),"A/A*");
+  const rk=R.modules.rankine;
+  if(rk.ok){const v=rk.values;
+    barChart("rankineChart",[
+      {label:"qin",v:v.oRkQin},{label:"wt",v:v.oRkWt},{label:"wp",v:v.oRkWp},
+      {label:"wnet",v:v.oRkWnet},{label:"qout",v:v.oRkQout}],"kJ/kg");}
+  else barChart("rankineChart",[],"kJ/kg");
+  if(R.modules.csv.ok&&CSVRES){const {a,b,c}=CSVRES.fit;
+    const xs=CSVRES.pts.map(p=>p.x);const xmin=Math.min(...xs),xmax=Math.max(...xs);const pts=[];
+    for(let i=0;i<=30;i++){const x=xmin+(xmax-xmin)*i/30;pts.push([x,a*x*x+b*x+c]);}
+    const op=R.inputs.csv;
+    lineChart("csvChart",[{pts,color:"#38bdf8"}],
+      T("تدفق مصحح (kg/s)","Corrected flow (kg/s)"),T("نسبة الضغط","Pressure ratio"),
+      CSVRES.pts.map(p=>[p.x,p.y]).concat(op&&op.cvFlowOp?[[op.cvFlowOp,op.cvPrOp]]:[]));}
+  else lineChart("csvChart",[],T("تدفق مصحح (kg/s)","Corrected flow (kg/s)"),T("نسبة الضغط","Pressure ratio"));
+}
+/* ---------- export ---------- */
+const MOD_NAMES={cycle:["دورة التوربوجيت/التوربوفان","Turbojet/turbofan cycle"],
+ stage:["مرحلة محورية","Axial stage"],cent:["ضاغط طرد مركزي","Centrifugal compressor"],
+ prop:["قرص مروحة","Propeller disk"],comb:["احتراق","Combustion"],nozzle:["فوهة","Nozzle"],
+ rankine:["رانكين","Rankine"],csv:["خريطة CSV","Compressor-map CSV"]};
+function exportRows(){
+  const rows=[];
+  if(!STATE)return rows;
+  for(const mod of Object.keys(MOD_NAMES)){
+    for(const f of FIELD_META[mod]){
+      const el=$(f.id);const raw=el?(el.value||"").trim():"";
+      const num=(raw.length<=32&&/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(raw)&&Number.isFinite(Number(raw)))?Number(raw):raw;
+      rows.push({module:MOD_NAMES[mod][1],kind:"input",name_ar:f.ar,name_en:f.en,
+        value:num,unit:f.unit,source:"user input"});}
+    const m=STATE.modules[mod];
+    if(m&&m.ok){for(const o of OUT_META[mod]){
+      rows.push({module:MOD_NAMES[mod][1],kind:"result",name_ar:o.ar,name_en:o.en,
+        value:(o.id==="oCoProd"&&m.extra&&m.extra.prodExport)?m.extra.prodExport:m.values[o.id],unit:o.unit,
+        source:mod==="csv"?(csvSource==="synthetic"?"synthetic sample (labelled)":"user CSV"):"computed from user inputs (labelled simplified model)"});}}
+    else rows.push({module:MOD_NAMES[mod][1],kind:"result",name_ar:"قسم غير صالح — لا نتائج",name_en:"Invalid section — no results",
+      value:"",unit:"—",source:"invalid inputs"});
+  }
+  const modeRows=[
+    ["stage","نوع المرحلة","Stage type",$("stMode").value],
+    ["prop","وضع إدخال المروحة","Propeller input mode",$("prMode").value],
+    ["nozzle","فرع الفوهة المختار","Selected nozzle branch",$("nzBranchSel").value],
+    ["rankine","إعادة التسخين مفعّلة","Reheat enabled",String($("rkReheatOn").checked)]];
+  modeRows.forEach(r=>rows.push({module:MOD_NAMES[r[0]][1],kind:"input",name_ar:r[1],name_en:r[2],
+    value:r[3],unit:"—",source:"user input"}));
+  if(STATE.modules.csv.ok&&CSVRES){
+    CSVRES.pts.forEach(pt=>rows.push({module:MOD_NAMES.csv[1],kind:"map point",
+      name_ar:"نقطة خريطة: تدفق مصحح",name_en:"Map point: corrected flow "+pt.x+" kg/s",
+      value:pt.y,unit:"pressure ratio",
+      source:csvSource==="synthetic"?"synthetic sample (labelled)":"user CSV"}));}
+  rows.push({module:"meta",kind:"info",name_ar:"المختبر",name_en:"Lab",
+    value:"LAB 52 Aerospace Propulsion & Turbomachinery",unit:"—",source:"MURTAZA ENGINEERING & TECHNOLOGY LABS"});
+  rows.push({module:"meta",kind:"info",name_ar:"المطور",name_en:"Developer",
+    value:"المطور مرتضى / Developer Mortada · Developer: MURTAZA",unit:"—",source:"credit"});
+  rows.push({module:"meta",kind:"info",name_ar:"تنبيه",name_en:"Disclaimer",
+    value:"Educational only; labelled simplified models; not manufacturer data, design, or safety certification",
+    unit:"—",source:"disclaimer"});
+  return rows;}
+function csvCell(v){
+  if(typeof v==="number")return Number.isFinite(v)?String(v):"";
+  let s=String(v===null||v===undefined?"":v);
+  if(/^[\s]*[=+\-@|%]/.test(s)||/^[\t\r]/.test(s))s="'"+s;
+  if(/[",\n\r]/.test(s))s='"'+s.replace(/"/g,'""')+'"';
+  return s;}
+function download(name,content,type){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([content],{type}));
+  a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function exportCsv(){
+  const head=["module","kind","name_ar","name_en","value","unit","source"];
+  const lines=[head.join(",")].concat(exportRows().map(r=>head.map(k=>csvCell(r[k])).join(",")));
+  download("lab52-propulsion-results.csv","\uFEFF"+lines.join("\r\n"),"text/csv;charset=utf-8");
+  logEvent("نُزّل تصدير CSV.","CSV export downloaded.");}
+function exportJson(){
+  const payload={lab:"LAB 52 — Aerospace Propulsion & Turbomachinery Engineering Lab",
+    developer:"المطور مرتضى / Developer Mortada · Developer: MURTAZA",
+    exportedAt:new Date().toISOString(),language:LANG,
+    disclaimer:"Educational only; labelled simplified models; not manufacturer data, design, or safety certification.",
+    csvSource:(STATE&&STATE.modules.csv.ok)?csvSource:null,rows:exportRows(),
+    events:events.map(e=>({time:e.time.toISOString(),ar:e.ar,en:e.en}))};
+  download("lab52-propulsion-results.json",JSON.stringify(payload,null,2),"application/json");
+  logEvent("نُزّل تصدير JSON.","JSON export downloaded.");}
+/* ---------- Sabouna ---------- */
+const sabHistory=[]; // general Q&A only; local answers never enter this
+function sabVal(mod,key,dec,unit){const m=STATE&&STATE.modules[mod];
+  if(!m||!m.ok)return T("غير متاح (قسم غير صالح)","unavailable (invalid section)");
+  const v=m.values[key];return (typeof v==="string"?v:fmt(v,dec))+(unit?" "+unit:"");}
+function localAnswer(q){
+  const s=" "+q.toLowerCase().trim()+" ";
+  const has=(...keys)=>keys.some(k=>s.includes(k));
+  const word=(...ws)=>ws.some(w=>new RegExp("(^|[^a-z])"+w+"([^a-z]|$)").test(s));
+  if(has("من صنعك","من طورك","من عملك","من صنع المختبر","من طور المختبر","المطور مرتضى","who made you","who built you","who developed you","who made this lab","who built this lab"))
+    return T("صنعني وطوّر هذا المختبر المطور مرتضى / Developer Mortada (Developer: MURTAZA) ضمن MURTAZA ENGINEERING & TECHNOLOGY LABS.",
+      "This lab and I were made by Developer Mortada (المطور مرتضى, Developer: MURTAZA) in MURTAZA ENGINEERING & TECHNOLOGY LABS.");
+  if(has("تواصل","انستغرام","انستقرام","رقم الهاتف","contact","instagram","phone number"))
+    return T("التواصل: إنستغرام @hd34 (https://instagram.com/hd34)، والهاتفان +17633422732 و+447576061496.",
+      "Contact: Instagram @hd34 (https://instagram.com/hd34), phones +17633422732 and +447576061496.");
+  if(has("حدود النموذج","حدود المختبر","تنبيه تعليمي","model limits","disclaimer","educational only","manufacturer data"))
+    return T("المختبر تعليمي فقط: نماذج مبسطة موسومة (cp ثابت، قرص مثالي، لهب بلا تفكك، رانكين بقيم جداول بخار تدخلها)، ليست بيانات مصنّع ولا تصميم محرك ولا اعتماد سلامة.",
+      "Educational only: labelled simplified models (constant cp, ideal disk, no-dissociation flame, Rankine from your steam-table values) — not manufacturer data, engine design, or safety certification.");
+  if(has("تصدير","export","csv/json","تنزيل")&&!has("خريطة","map","surge"))
+    return T("من قسم التصدير أسفل الصفحة: CSV أو JSON بكل المدخلات والنتائج والوحدات ووسوم المصدر.",
+      "Use the Export section at the bottom: CSV or JSON with all inputs, results, units, and source labels.");
+  if(has("دفع نوعي","specific thrust","الدفع","thrust")||word("tsfc")||has("استهلاك وقود","fuel consumption"))
+    return T("الدفع النوعي الآن "+sabVal("cycle","oCySpec",2,"N/(kg/s)")+"، والدفع الكلي "+sabVal("cycle","oCyThrust",3,"kN")+
+      "، وTSFC ‏"+sabVal("cycle","oCyTsfc",3,"mg/(N·s)")+"، والكفاءة الكلية "+sabVal("cycle","oCyEtaO",2,"%")+".",
+      "Specific thrust is now "+sabVal("cycle","oCySpec",2,"N/(kg/s)")+", total thrust "+sabVal("cycle","oCyThrust",3,"kN")+
+      ", TSFC "+sabVal("cycle","oCyTsfc",3,"mg/(N·s)")+", overall efficiency "+sabVal("cycle","oCyEtaO",2,"%")+".");
+  if(has("دورة المحرك","توربوفان","توربوجيت","engine cycle","turbofan","turbojet")||word("tit","bpr"))
+    return T("دورة مبسطة موسومة بتوازن شغل التوربين=الضاغط+المروحة. الآن: T₃="+sabVal("cycle","oCyT3",1,"K")+
+      "، f="+sabVal("cycle","oCyF",5,"")+"، T₅="+sabVal("cycle","oCyT5",1,"K")+"، نفث القلب "+sabVal("cycle","oCyVe",1,"m/s")+
+      "، والخنق: "+sabVal("cycle","oCyChoke",0,"")+". غيّر ماخ أو TIT أو BPR وتتحدث اللوحة فوراً.",
+      "Labelled simplified cycle with turbine work = compressor + fan. Now: T₃="+sabVal("cycle","oCyT3",1,"K")+
+      ", f="+sabVal("cycle","oCyF",5,"")+", T₅="+sabVal("cycle","oCyT5",1,"K")+", core jet "+sabVal("cycle","oCyVe",1,"m/s")+
+      ", choking: "+sabVal("cycle","oCyChoke",0,"")+". Change Mach, TIT, or BPR and the dashboard updates instantly.");
+  if(has("مثلث","مرحلة محورية","velocity triangle","axial stage","stage triangle","de haller","lieblein","رد الفعل","degree of reaction"))
+    return T("مرحلة محورية بزوايا من المحور: نسبة الضغط/التمدد "+sabVal("stage","oStPR",4,"")+
+      "، رد الفعل "+sabVal("stage","oStReact",4,"")+"، De Haller ‏"+sabVal("stage","oStDH",4,"")+
+      "، معامل انتشار Lieblein ‏"+sabVal("stage","oStDF",4,"")+" (أقل من ~0.6 عادةً لتجنب الانفصال تعليمياً).",
+      "Axial stage, angles from axial: pressure/expansion ratio "+sabVal("stage","oStPR",4,"")+
+      ", reaction "+sabVal("stage","oStReact",4,"")+", De Haller "+sabVal("stage","oStDH",4,"")+
+      ", Lieblein diffusion factor "+sabVal("stage","oStDF",4,"")+" (educationally, below ~0.6 usually avoids separation).");
+  if(has("طرد مركزي","centrifugal","stodola","عامل الانزلاق","slip factor","دفّاعة","impeller"))
+    return T("ضاغط طرد مركزي: U₂="+sabVal("cent","oCeU2",1,"m/s")+"، انزلاق Stodola μ="+sabVal("cent","oCeMu",4,"")+
+      "، نسبة الضغط "+sabVal("cent","oCePR",3,"")+" وبعد الناشر المبسّط "+sabVal("cent","oCePRd",3,"")+".",
+      "Centrifugal compressor: U₂="+sabVal("cent","oCeU2",1,"m/s")+", Stodola slip μ="+sabVal("cent","oCeMu",4,"")+
+      ", pressure ratio "+sabVal("cent","oCePR",3,"")+", after the simplified diffuser "+sabVal("cent","oCePRd",3,"")+".");
+  if(has("مروحة دفع","propeller","actuator","قرص المروحة","advance ratio","نسبة التقدم"))
+    return T("قرص مثالي موسوم الحدود: vi="+sabVal("prop","oPrVi",2,"m/s")+"، قدرة مثالية "+sabVal("prop","oPrPideal",1,"kW")+
+      "، كفاءة مثالية "+sabVal("prop","oPrEtaI",4,"")+"، J="+sabVal("prop","oPrJ",3,"")+"، ماخ طرف "+sabVal("prop","oPrTipM",3,"")+".",
+      "Labelled ideal disk: vi="+sabVal("prop","oPrVi",2,"m/s")+", ideal power "+sabVal("prop","oPrPideal",1,"kW")+
+      ", ideal efficiency "+sabVal("prop","oPrEtaI",4,"")+", J="+sabVal("prop","oPrJ",3,"")+", tip Mach "+sabVal("prop","oPrTipM",3,"")+".");
+  if(has("احتراق","حرارة اللهب","combustion","flame temperature","stoichiometr","قياسيات")||word("afr","phi"))
+    return T("AFR القياسية "+sabVal("comb","oCoAFRst",3,"kg/kg")+"، φ="+sabVal("comb","oCoPhi",4,"")+
+      "، حرارة لهب تقريبية (cp ثابت، بلا تفكك) "+sabVal("comb","oCoTad",0,"K")+"، CO₂ ‏"+sabVal("comb","oCoCO2",3,"kg/kg وقود")+".",
+      "Stoichiometric AFR "+sabVal("comb","oCoAFRst",3,"kg/kg")+", φ="+sabVal("comb","oCoPhi",4,"")+
+      ", approx. flame temperature (constant cp, no dissociation) "+sabVal("comb","oCoTad",0,"K")+", CO₂ "+sabVal("comb","oCoCO2",3,"kg/kg fuel")+".");
+  if(has("فوهة","nozzle","choked nozzle","مخنوقة")||word("cf"))
+    return T("فوهة أيزنتروبية تعليمية: "+sabVal("nozzle","oNzChoked",0,"")+"، ماخ الفرع المختار "+sabVal("nozzle","oNzMsel",3,"")+
+      " (دون صوتي "+sabVal("nozzle","oNzMsub",3,"")+" / فوق صوتي "+sabVal("nozzle","oNzMsup",3,"")+")، Cf="+sabVal("nozzle","oNzCf",4,"")+".",
+      "Educational isentropic nozzle: "+sabVal("nozzle","oNzChoked",0,"")+", selected-branch Mach "+sabVal("nozzle","oNzMsel",3,"")+
+      " (subsonic "+sabVal("nozzle","oNzMsub",3,"")+" / supersonic "+sabVal("nozzle","oNzMsup",3,"")+")"+", Cf="+sabVal("nozzle","oNzCf",4,"")+".");
+  if(has("رانكين","دورة بخارية","rankine","steam cycle","steam turbine","مكثف","condenser"))
+    return T("رانكين من قيم جداول بخار تدخلها أنت فقط: كفاءة "+sabVal("rankine","oRkEta",2,"%")+
+      "، شغل صافٍ "+sabVal("rankine","oRkWnet",1,"kJ/kg")+"، استهلاك بخار نوعي "+sabVal("rankine","oRkSSC",3,"kg/kWh")+
+      "، واجب مكثف "+sabVal("rankine","oRkQcond",1,"MW")+".",
+      "Rankine from steam-table values you enter only: efficiency "+sabVal("rankine","oRkEta",2,"%")+
+      ", net work "+sabVal("rankine","oRkWnet",1,"kJ/kg")+", specific steam consumption "+sabVal("rankine","oRkSSC",3,"kg/kWh")+
+      ", condenser duty "+sabVal("rankine","oRkQcond",1,"MW")+".");
+  if(has("خريطة ضاغط","خريطة الضاغط","compressor map","surge")||word("csv"))
+    return T("خريطة CSV صارمة بالترويسة corrected_flow_kg_s,pressure_ratio. الآن: R²="+sabVal("csv","oCvR2",6,"")+
+      "، هامش surge تقريبي موسوم "+sabVal("csv","oCvMargin",2,"%")+"، المصدر: "+sabVal("csv","oCvSource",0,"")+".",
+      "Strict CSV map with header corrected_flow_kg_s,pressure_ratio. Now: R²="+sabVal("csv","oCvR2",6,"")+
+      ", labelled approximate surge margin "+sabVal("csv","oCvMargin",2,"%")+", source: "+sabVal("csv","oCvSource",0,"")+".");
+  if(has("لوحة التحكم","المؤشرات","dashboard","kpi","indicators"))
+    return T("اللوحة في الأعلى بـ18 مؤشراً حياً: دفع نوعي "+sabVal("cycle","oCySpec",2,"")+" N/(kg/s)، مرحلة PR ‏"+
+      sabVal("stage","oStPR",3,"")+"، رانكين "+sabVal("rankine","oRkEta",2,"%")+"، هامش surge تقريبي "+sabVal("csv","oCvMargin",2,"%")+".",
+      "The dashboard at the top has 18 live indicators: specific thrust "+sabVal("cycle","oCySpec",2,"")+" N/(kg/s), stage PR "+
+      sabVal("stage","oStPR",3,"")+", Rankine "+sabVal("rankine","oRkEta",2,"%")+", approx. surge margin "+sabVal("csv","oCvMargin",2,"%")+".");
+  if(has("كيف أستخدم","كيف استخدم","طريقة الاستخدام","how to use","how do i use","شرح المشروع","ما هذا","what is this"))
+    return T("عدّل أي مدخل في أي قسم — النتائج واللوحة والرسوم تتحدث فوراً. جرّب رفع TIT أو BPR في الدورة، أو بدّل نوع المرحلة، أو الصق خريطة CSV حقيقية بدل العيّنة الاصطناعية الموسومة، ثم صدّر CSV/JSON. القيم الافتراضية أمثلة تعليمية.",
+      "Edit any input in any section — results, dashboard, and charts update instantly. Try raising TIT or BPR in the cycle, switching stage type, or pasting a real map CSV instead of the labelled synthetic sample, then export CSV/JSON. Defaults are educational examples.");
+  return null;}
+function addMsg(text,who){const box=$("sabMsgs");while(box.children.length>=60)box.removeChild(box.firstChild);const d=document.createElement("div");d.className="msg "+who;d.setAttribute("dir","auto");
+  d.textContent=text;$("sabMsgs").appendChild(d);$("sabMsgs").scrollTop=1e9;return d;}
+let sabBusy=false;
+async function askSabouna(q){
+  q=(q||"").trim();if(!q||sabBusy)return;
+  addMsg(q,"me");$("chatInput").value="";
+  const local=localAnswer(q);
+  if(local!==null){addMsg(local,"bot");return;}
+  sabBusy=true;
+  const thinking=addMsg(T("صابونة تفكّر…","Sabouna is thinking…"),"bot");
+  try{
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),45000);
+    const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{
+      method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,
+      body:JSON.stringify({message:q,project:"LAB 52 Aerospace Propulsion & Turbomachinery",lang:LANG,
+        history:sabHistory.slice(-10)})});
+    let data=null;try{data=await res.json();}catch(_){}
+    clearTimeout(timer);
+    if(res.ok&&data&&typeof data.reply==="string"&&data.reply.trim()){
+      thinking.textContent=data.reply;
+      sabHistory.push({role:"user",content:q},{role:"assistant",content:data.reply});
+      while(sabHistory.length>10)sabHistory.shift();
+    }else{
+      thinking.textContent=(data&&typeof data.error==="string"&&data.error)?data.error:
+        T("خدمة صابونة العامة غير متاحة الآن — جرّب سؤالاً عن المختبر وسأجيب محلياً من قيمك الحية.",
+          "The general Sabouna service is unavailable right now — ask about the lab and I will answer locally from your live values.");
+    }
+  }catch(_){
+    thinking.textContent=T("تعذّر الاتصال بخادم صابونة — جرّب سؤالاً عن المختبر وسأجيب محلياً من قيمك الحية.",
+      "Could not reach the Sabouna server — ask about the lab and I will answer locally from your live values.");
+  }
+  sabBusy=false;
+  $("sabMsgs").scrollTop=1e9;}
+function buildSuggestions(){
+  const sugg=$("sugg");sugg.innerHTML="";
+  const items=LANG==="ar"?["ما الدفع النوعي وTSFC الآن؟","اشرح مثلثات المرحلة","ما هامش surge؟","كيف أستخدم المختبر؟"]
+    :["What are specific thrust and TSFC now?","Explain the stage triangles","What is the surge margin?","How do I use this lab?"];
+  items.forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;
+    b.addEventListener("click",()=>askSabouna(t));sugg.appendChild(b);});}
+/* ---------- language ---------- */
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k=el.getAttribute("data-i18n");
+    if(I18N[k])el.textContent=I18N[k][LANG==="ar"?0:1];});
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{
+    const k=el.getAttribute("data-i18n-ph");
+    if(I18N[k])el.placeholder=I18N[k][LANG==="ar"?0:1];});
+  document.querySelectorAll("[data-i18n-aria]").forEach(el=>{
+    const k=el.getAttribute("data-i18n-aria");
+    if(I18N[k])el.setAttribute("aria-label",I18N[k][LANG==="ar"?0:1]);});
+  $("sabBtn").setAttribute("aria-label",I18N.sabOpen[LANG==="ar"?0:1]);
+  document.title=LANG==="ar"?"LAB 52 — مختبر هندسة الدفع الجوي والآلات التوربينية | المطور مرتضى"
+    :"LAB 52 — Aerospace Propulsion & Turbomachinery Lab | Developer Mortada";
+  if(csvFileNameRaw)$("csvFileName").textContent=T("الملف: ","File: ")+csvFileNameRaw;
+  buildSuggestions();renderLog();render();}
+$("langBtn").addEventListener("click",()=>{
+  LANG=LANG==="ar"?"en":"ar";
+  logEvent(LANG==="en"?"بُدّلت اللغة إلى الإنجليزية.":"بُدّلت اللغة إلى العربية.",LANG==="en"?"Language switched to English.":"Language switched to Arabic.");
+  applyLang();});
+/* ---------- wiring ---------- */
+document.querySelectorAll("input,select,textarea").forEach(el=>{
+  if(el.id==="chatInput"||el.id==="csvFile"||el.id==="csvText")return;
+  el.addEventListener("input",render);
+  if(el.tagName==="SELECT")el.addEventListener("change",render);});
+$("csvText").addEventListener("input",render);
+$("csvAnalyseBtn").addEventListener("click",()=>analyseCsv("user"));
+$("csvSampleBtn").addEventListener("click",()=>{
+  $("csvText").value=syntheticSampleText();csvFileNameRaw="";$("csvFileName").textContent="";
+  $("csvFile").value="";
+  analyseCsv("synthetic");});
+$("csvClearBtn").addEventListener("click",()=>{
+  $("csvText").value="";CSVRES=null;csvSource=null;csvAnalysedText=null;csvErrorMsg=null;
+  csvFileNameRaw="";$("csvFileName").textContent="";$("csvFile").value="";
+  logEvent("مُسح CSV.","CSV cleared.");render();});
+$("csvFile").addEventListener("change",ev=>{
+  const file=ev.target.files&&ev.target.files[0];if(!file)return;
+  csvFileNameRaw=file.name;
+  $("csvFileName").textContent=T("الملف: ","File: ")+file.name; // textContent: XSS-safe filename
+  const reject=(ar,en)=>{CSVRES=null;csvSource=null;csvAnalysedText=null;
+    csvErrorMsg={ar,en};logEvent("رُفض ملف CSV: "+ar,"CSV file rejected: "+en);render();};
+  if(file.size>CSV_MAX_BYTES){reject("الملف أكبر من 2MB — مرفوض، ومُسحت النتائج السابقة.",
+    "File larger than 2MB — rejected, previous results cleared.");return;}
+  file.text().then(text=>{$("csvText").value=text;analyseCsv("user");})
+    .catch(()=>reject("تعذّرت قراءة الملف — مُسحت النتائج السابقة.",
+      "Could not read the file — previous results cleared."));});
+$("dlCsv").addEventListener("click",exportCsv);
+$("dlJson").addEventListener("click",exportJson);
+$("sabBtn").addEventListener("click",()=>{
+  const p=$("sabPanel");const open=p.classList.toggle("open");
+  $("sabBtn").setAttribute("aria-expanded",String(open));
+  if(open)$("chatInput").focus();});
+$("sabClose").addEventListener("click",()=>{
+  $("sabPanel").classList.remove("open");
+  $("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus();});
+$("chatSend").addEventListener("click",()=>askSabouna($("chatInput").value));
+$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")askSabouna($("chatInput").value);});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&$("sabPanel").classList.contains("open")){
+    $("sabPanel").classList.remove("open");$("sabBtn").setAttribute("aria-expanded","false");
+    $("sabBtn").focus();}});
+$("stMode").addEventListener("change",()=>{
+  if($("stMode").value==="turb"&&$("stA1").value==="20"&&$("stB2").value==="40"){
+    $("stA1").value="65";$("stB2").value="65";$("stT01").value="1400";
+    logEvent("حُمّلت زوايا توربين تعليمية (α₁=β₂=65°، T₀₁=1400K).","Educational turbine preset loaded (α₁=β₂=65°, T₀₁=1400K).");}
+  else if($("stMode").value==="comp"&&$("stA1").value==="65"&&$("stB2").value==="65"){
+    $("stA1").value="20";$("stB2").value="40";$("stT01").value="300";}
+  render();});
+const DEFAULTS={};
+document.querySelectorAll("input,select").forEach(el=>{if(el.id)DEFAULTS[el.id]=el.type==="checkbox"?el.checked:el.value;});
+$("resetBtn").addEventListener("click",()=>{
+  document.querySelectorAll("input,select").forEach(el=>{
+    if(!(el.id in DEFAULTS)||el.id==="csvFile")return;
+    if(el.type==="checkbox")el.checked=DEFAULTS[el.id];else el.value=DEFAULTS[el.id];});
+  $("csvText").value=syntheticSampleText();csvFileNameRaw="";$("csvFileName").textContent="";$("csvFile").value="";
+  logEvent("أُعيدت القيم الافتراضية التعليمية.","Educational defaults restored.");
+  analyseCsv("synthetic");});
+let resizeTimer=null;
+window.addEventListener("resize",()=>{clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{if(STATE)drawCharts(STATE);},160);});
+window.addEventListener("scroll",()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  $("mzScroll").style.width=(max>0?(scrollY/max*100):0)+"%";},{passive:true});
+/* Sabouna eyes track pointer/touch */
+(function eyes(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const pupils=document.querySelectorAll(".pupil");
+  const move=(x,y)=>{const r=$("sabBtn").getBoundingClientRect();
+    const cx=r.left+r.width/2,cy=r.top+r.height/2;
+    const ang=Math.atan2(y-cy,x-cx);
+    const dx=Math.cos(ang)*3.2,dy=Math.sin(ang)*3.6;
+    pupils.forEach(p=>{p.style.transform="translate("+dx+"px,"+dy+"px)";});};
+  window.addEventListener("pointermove",e=>move(e.clientX,e.clientY),{passive:true});
+  window.addEventListener("touchmove",e=>{if(e.touches[0])move(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+})();
+/* pointer glow + KPI tilt (fine pointer only) */
+(function glow(){
+  const g=$("mzGlow");let gx=innerWidth/2,gy=innerHeight/3,tx=gx,ty=gy;
+  window.addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;},{passive:true});
+  window.__mzGlowTick=()=>{gx+=(tx-gx)*0.08;gy+=(ty-gy)*0.08;
+    g.style.transform="translate("+(gx-210)+"px,"+(gy-210)+"px)";};
+  if(window.matchMedia&&matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    document.querySelectorAll(".kpi").forEach(card=>{
+      card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect();
+        const rx=((e.clientY-r.top)/r.height-0.5)*-7,ry=((e.clientX-r.left)/r.width-0.5)*7;
+        card.style.transform="perspective(600px) rotateX("+rx+"deg) rotateY("+ry+"deg)";});
+      card.addEventListener("pointerleave",()=>{card.style.transform="";});});}
+})();
+/* ---------- animation v2: hero turbine + bg particles, single rAF ---------- */
+(function animate(){
+  const hero=$("heroScene"),bg=$("bgCanvas");
+  const reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hctx=hero.getContext("2d"),bctx=bg.getContext("2d");
+  let running=true,rafId=null,angle=0;
+  const parts=[];
+  for(let i=0;i<46;i++)parts.push({x:Math.random(),y:Math.random(),s:0.4+Math.random()*1.4,
+    c:["#34d399","#38bdf8","#a78bfa"][i%3]});
+  const flow=[];
+  for(let i=0;i<70;i++)flow.push({x:Math.random(),r:0.15+Math.random()*0.85,ph:Math.random()*6.28});
+  function sizeBg(){bg.width=innerWidth;bg.height=innerHeight;}
+  sizeBg();window.addEventListener("resize",sizeBg);
+  function drawHero(t){
+    const dpr=Math.min(window.devicePixelRatio||1,1.5);
+    const w=hero.clientWidth||600,h=hero.clientHeight||300;
+    if(hero.width!==Math.round(w*dpr)){hero.width=Math.round(w*dpr);hero.height=Math.round(h*dpr);}
+    hctx.setTransform(dpr,0,0,dpr,0,0);
+    hctx.clearRect(0,0,w,h);
+    const cx=w*0.5,cy=h*0.52,R=Math.min(w,h)*0.40;
+    /* airflow particles streaming through, accelerating near core */
+    flow.forEach(p=>{
+      p.x+=(0.0035+0.010*Math.exp(-Math.pow((p.x-0.5)*3,2)))*(window.__mzDt||1);
+      if(p.x>1.05){p.x=-0.05;p.r=0.15+Math.random()*0.85;}
+      const squeeze=1-0.55*Math.exp(-Math.pow((p.x-0.5)*2.6,2));
+      const y=cy+Math.sin(p.ph)*R*1.25*p.r*squeeze;
+      const x=p.x*w;
+      hctx.strokeStyle="rgba(125,211,252,.55)";hctx.lineWidth=1.6;
+      hctx.beginPath();hctx.moveTo(x-14,y);hctx.lineTo(x,y);hctx.stroke();
+      hctx.fillStyle="#bae6fd";hctx.beginPath();hctx.arc(x,y,1.8,0,6.29);hctx.fill();});
+    /* nacelle ring */
+    hctx.strokeStyle="rgba(167,139,250,.85)";hctx.lineWidth=5;
+    hctx.beginPath();hctx.arc(cx,cy,R*1.08,0,6.29);hctx.stroke();
+    hctx.strokeStyle="rgba(56,189,248,.45)";hctx.lineWidth=2;
+    hctx.beginPath();hctx.arc(cx,cy,R*1.18,0,6.29);hctx.stroke();
+    /* two counter-rotating blade rows */
+    const row=(radius,count,dir,phase,color)=>{
+      for(let i=0;i<count;i++){const a=dir*angle+phase+i/count*6.283;
+        const x1=cx+Math.cos(a)*radius*0.30,y1=cy+Math.sin(a)*radius*0.30;
+        const x2=cx+Math.cos(a+0.38*dir)*radius,y2=cy+Math.sin(a+0.38*dir)*radius;
+        hctx.strokeStyle=color;hctx.lineWidth=5;hctx.lineCap="round";
+        hctx.beginPath();hctx.moveTo(x1,y1);hctx.lineTo(x2,y2);hctx.stroke();}};
+    row(R,14,1,0,"rgba(52,211,153,.92)");
+    row(R*0.72,11,-1,0.4,"rgba(56,189,248,.88)");
+    /* spinner cone + glow core */
+    const grad=hctx.createRadialGradient(cx,cy,2,cx,cy,R*0.34);
+    grad.addColorStop(0,"#fef3c7");grad.addColorStop(0.55,"#f59e0b");grad.addColorStop(1,"rgba(245,158,11,.05)");
+    hctx.fillStyle=grad;hctx.beginPath();hctx.arc(cx,cy,R*0.34,0,6.29);hctx.fill();
+    hctx.fillStyle="#0b1e3f";hctx.beginPath();hctx.arc(cx,cy,R*0.10,0,6.29);hctx.fill();
+    /* exhaust plume flicker */
+    for(let i=0;i<5;i++){const yy=cy+(i-2)*R*0.16;
+      hctx.strokeStyle="rgba(245,158,11,"+(0.35+0.2*Math.sin(t/130+i))+")";hctx.lineWidth=3;
+      hctx.beginPath();hctx.moveTo(cx+R*1.15,yy);
+      hctx.quadraticCurveTo(Math.min(cx+R*1.55,w-8),yy+Math.sin(t/160+i*2)*6,Math.min(cx+R*1.95,w-4),yy);hctx.stroke();}
+  }
+  function drawBg(){
+    bctx.clearRect(0,0,bg.width,bg.height);
+    parts.forEach(p=>{p.y-=0.0006*p.s;if(p.y<-0.02){p.y=1.02;p.x=Math.random();}
+      bctx.fillStyle=p.c;bctx.globalAlpha=0.5;
+      bctx.beginPath();bctx.arc(p.x*bg.width,p.y*bg.height,1.8*p.s,0,6.29);bctx.fill();});
+    bctx.globalAlpha=1;}
+  let lastT=0;
+  function frame(t){
+    if(!running){rafId=null;return;}
+    const dt=lastT?Math.min((t-lastT)/16.667,3):1;lastT=t;
+    angle+=0.045*dt;window.__mzDt=dt;
+    drawHero(t||0);drawBg();
+    if(window.__mzGlowTick)window.__mzGlowTick();
+    rafId=requestAnimationFrame(frame);}
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){running=false;if(rafId)cancelAnimationFrame(rafId);rafId=null;}
+    else if(!reduced){running=true;if(!rafId)rafId=requestAnimationFrame(frame);}});
+  if(reduced){drawHero(0);} /* static frame, content fully visible */
+  else rafId=requestAnimationFrame(frame);
+})();
+/* ---------- init ---------- */
+$("csvText").value=syntheticSampleText();
+logEvent("بدأ المختبر 52 — عيّنة CSV اصطناعية موسومة محمّلة افتراضياً.",
+  "LAB 52 started — labelled synthetic CSV sample loaded by default.");
+analyseCsv("synthetic");
+applyLang();
+
+</script>
+</body></html>

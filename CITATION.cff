@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 52 — Aerospace Propulsion & Turbomachinery Engineering Lab"
+abstract: "Interactive bilingual university lab: labelled simplified turbojet/turbofan cycle with turbine work balance, choking checks and pressure thrust; axial-stage velocity triangles with Euler work, reaction, De Haller and Lieblein diffusion factor; centrifugal compressor with Stodola slip and simplified diffuser recovery; actuator-disk propeller momentum theory; generic-fuel combustion stoichiometry with constant-cp no-dissociation flame-temperature approximation; isentropic nozzle gas dynamics with sub/supersonic A/A* branches and thrust coefficient; steam Rankine cycle from user-entered steam-table values with optional reheat; strict compressor-map CSV with quadratic least-squares fit, R-squared and labelled approximate surge margin. Labelled educational models, not manufacturer data, design, or safety certification."
+authors:
+  - name: "Developer Mortada (المطور مرتضى / MURTAZA)"
+version: "1.0.0"
+date-released: "2026-12-29"
+url: "https://murtaza-omr.github.io/lab-aerospace-propulsion-turbomachinery/"
+repository-code: "https://github.com/Murtaza-omr/lab-aerospace-propulsion-turbomachinery"
+license: MIT
+keywords:
+  - aerospace propulsion
+  - turbomachinery
+  - turbofan
+  - velocity triangles
+  - centrifugal compressor
+  - actuator disk
+  - combustion stoichiometry
+  - nozzle
+  - Rankine cycle
+  - compressor map
+  - bilingual
+  - education
